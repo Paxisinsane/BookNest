@@ -211,10 +211,180 @@ footer{
   padding:25px;
   color:#c8d4e2;
 }
+
+/* =========================
+   BOOKNEST OPENING ANIMATION
+========================= */
+#booknestIntro{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:linear-gradient(135deg,#101c33,#27405f);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  animation:introFadeOut .8s ease 4.4s forwards;
+}
+.intro-title{
+  position:absolute;
+  top:18%;
+  width:100%;
+  text-align:center;
+  color:white;
+  font-size:clamp(34px,6vw,70px);
+  font-weight:800;
+  letter-spacing:2px;
+  opacity:0;
+  animation:titleAppear .8s ease .2s forwards;
+}
+.nest{
+  position:absolute;
+  left:50%;
+  bottom:17%;
+  width:190px;
+  height:90px;
+  transform:translateX(-50%);
+  background:#8b5a2b;
+  border-radius:50% 50% 45% 45%;
+  box-shadow:inset 0 -12px 0 rgba(70,35,10,.3),0 12px 25px rgba(0,0,0,.3);
+}
+.nest:before{
+  content:"";
+  position:absolute;
+  left:18px;
+  right:18px;
+  top:-12px;
+  height:42px;
+  border-radius:50%;
+  background:#5f3b1d;
+  box-shadow:inset 0 5px 0 rgba(255,255,255,.12);
+}
+.intro-book{
+  position:absolute;
+  width:110px;
+  height:72px;
+  color:#172033;
+  font-weight:800;
+  font-size:11px;
+  perspective:500px;
+}
+.book-left,.book-right{
+  position:absolute;
+  top:0;
+  width:55px;
+  height:72px;
+  background:#f4e4b8;
+  border:2px solid #8b5a2b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  box-shadow:0 5px 10px rgba(0,0,0,.25);
+  backface-visibility:hidden;
+}
+.book-left{
+  left:0;
+  transform-origin:right center;
+  border-radius:5px 0 0 5px;
+}
+.book-right{
+  right:0;
+  transform-origin:left center;
+  border-radius:0 5px 5px 0;
+}
+.book-left span,.book-right span{
+  width:45px;
+  text-align:center;
+}
+.book-left{
+  animation:bookOpenLeft 2.8s ease-in-out .7s forwards;
+}
+.book-right{
+  animation:bookOpenRight 2.8s ease-in-out .7s forwards;
+}
+
+.book2 .book-left{animation-delay:.9s}
+.book2 .book-right{animation-delay:.9s}
+.book3 .book-left{animation-delay:1.1s}
+.book3 .book-right{animation-delay:1.1s}
+.book4 .book-left{animation-delay:1.3s}
+.book4 .book-right{animation-delay:1.3s}
+.book5 .book-left{animation-delay:1.5s}
+.book5 .book-right{animation-delay:1.5s}
+
+.book1{left:8%;top:15%;animation:fly1 2.8s cubic-bezier(.2,.8,.2,1) .7s forwards;}
+.book2{left:75%;top:12%;animation:fly2 2.8s cubic-bezier(.2,.8,.2,1) .9s forwards;}
+.book3{left:42%;top:3%;animation:fly3 2.7s cubic-bezier(.2,.8,.2,1) 1.1s forwards;}
+.book4{left:2%;top:55%;animation:fly4 2.7s cubic-bezier(.2,.8,.2,1) 1.3s forwards;}
+.book5{left:84%;top:52%;animation:fly5 2.7s cubic-bezier(.2,.8,.2,1) 1.5s forwards;}
+
+@keyframes bookOpenLeft{
+  0%,100%{transform:rotateY(0deg);}
+  15%{transform:rotateY(-75deg);}
+  30%{transform:rotateY(0deg);}
+  45%{transform:rotateY(-80deg);}
+  60%{transform:rotateY(0deg);}
+  75%{transform:rotateY(-80deg);}
+  90%{transform:rotateY(0deg);}
+}
+@keyframes bookOpenRight{
+  0%,100%{transform:rotateY(0deg);}
+  15%{transform:rotateY(75deg);}
+  30%{transform:rotateY(0deg);}
+  45%{transform:rotateY(80deg);}
+  60%{transform:rotateY(0deg);}
+  75%{transform:rotateY(80deg);}
+  90%{transform:rotateY(0deg);}
+}
+
+@keyframes fly1{
+  0%{left:8%;top:15%;transform:rotate(-12deg) scale(1);}
+  100%{left:calc(50% - 55px);top:calc(83% - 36px);transform:rotate(5deg) scale(.75);}
+}
+@keyframes fly2{
+  0%{left:75%;top:12%;transform:rotate(12deg) scale(1);}
+  100%{left:calc(50% - 55px);top:calc(82% - 36px);transform:rotate(-5deg) scale(.75);}
+}
+@keyframes fly3{
+  0%{left:42%;top:3%;transform:rotate(-8deg) scale(1);}
+  100%{left:calc(50% - 55px);top:calc(79% - 36px);transform:rotate(3deg) scale(.75);}
+}
+@keyframes fly4{
+  0%{left:2%;top:55%;transform:rotate(15deg) scale(1);}
+  100%{left:calc(50% - 55px);top:calc(84% - 36px);transform:rotate(-5deg) scale(.75);}
+}
+@keyframes fly5{
+  0%{left:84%;top:52%;transform:rotate(-15deg) scale(1);}
+  100%{left:calc(50% - 55px);top:calc(81% - 36px);transform:rotate(5deg) scale(.75);}
+}
+
+@keyframes titleAppear{
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes introFadeOut{
+  to{opacity:0;visibility:hidden;pointer-events:none;}
+}
+
 </style>
 </head>
 
 <body>
+
+<!-- =========================
+     BOOKNEST OPENING
+========================= -->
+<div id="booknestIntro" aria-label="BookNest opening animation">
+  <div class="intro-title">📚 BookNest</div>
+  <div class="intro-book book1"><div class="book-left"><span>BOOK</span></div><div class="book-right"><span>BOOK</span></div></div>
+<div class="intro-book book2"><div class="book-left"><span>BOOK</span></div><div class="book-right"><span>BOOK</span></div></div>
+<div class="intro-book book3"><div class="book-left"><span>BOOK</span></div><div class="book-right"><span>BOOK</span></div></div>
+<div class="intro-book book4"><div class="book-left"><span>BOOK</span></div><div class="book-right"><span>BOOK</span></div></div>
+<div class="intro-book book5"><div class="book-left"><span>BOOK</span></div><div class="book-right"><span>BOOK</span></div></div>
+  <div class="nest"></div>
+</div>
+
+
 
 <header>
 
@@ -257,7 +427,7 @@ Log Out
 
 <h2>📚 Sam Milne</h2>
 
-<span>1 book</span>
+<span>2 books</span>
 
 </div>
 
@@ -272,6 +442,53 @@ By Sam Milne
 </div>
 
 <button onclick="openBook('dusk')">
+Read Book
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>Action City</h3>
+
+<div class="author">
+By Paxman Gadd &amp; Sam Milne
+</div>
+
+<button onclick="openBook('actioncity')">
+Read Book
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PAXMAN GADD -->
+
+<div class="author-group">
+
+<div class="author-heading">
+
+<h2>📚 Paxman Gadd</h2>
+
+<span>1 book</span>
+
+</div>
+
+<div class="author-books">
+
+<div class="card">
+
+<h3>Action City</h3>
+
+<div class="author">
+By Paxman Gadd &amp; Sam Milne
+</div>
+
+<button onclick="openBook('actioncity')">
 Read Book
 </button>
 
@@ -639,6 +856,985 @@ BookNest • Discover stories. Share stories.
 ========================= */
 
 const books = {
+
+actioncity:{
+
+title:"Action City",
+
+author:"By Paxman Gadd & Sam Milne",
+
+story:`Chapter One: Welcome to Action City
+
+Action City was the busiest place in the entire toy world.
+It was filled with all kinds of action figures. There were Klikbots, superheroes, Star Wars figures, wrestlers, ordinary humans with no jobs, LEGO figures, robots, and many more.
+
+In the middle of the city lived an action figure named Teleporting Tim. His real name was Tim, he had a special power. He could teleport anywhere he wanted in the blink of an eye.
+
+His two best friends were Paxman and Sam.
+Paxman was always coming up with crazy ideas, and Sam was usually the one trying to keep him out of trouble. The three friends were almost always together.
+
+One afternoon, they were sitting on top of a LEGO building, watching some wrestlers practicing in the street.
+
+“Do you think I could beat that guy?” Sam asked, pointing at the biggest wrestler.
+
+Paxman looked at him.
+
+“Sam, that guy is three times your size!”
+
+“So?” Sam replied.
+
+“So you'd get squashed!”
+
+Tim laughed. “I could teleport behind him and distract him.”
+
+“That's cheating!” Sam shouted.
+
+“It's called strategy,” Tim replied.
+
+Suddenly, a loud voice came from behind them.
+
+“UGH! Not you three again!”
+
+The friends turned around.
+
+Standing behind them was Bob Jerkalot.
+
+Bob was an action figure with a terrible attitude. He hated Paxman, he hated Sam, and he definitely hated Tim.
+
+Actually, Bob hated almost everyone.
+He had no friends, and he didn't seem to care.
+
+“What do you want, Bob?” Sam asked.
+
+“I want you three to stop hanging around everywhere I go!” Bob snapped.
+
+“But you followed us up here,” Tim pointed out.
+
+Bob crossed his arms.
+
+“Whatever! You guys think you're so special just because Tim can teleport.”
+
+Paxman grinned.
+
+“Would you like to see me teleport?”
+“No!”
+
+Tim suddenly disappeared.
+POP!
+
+He reappeared behind Bob.
+
+“Boo!”
+
+Bob jumped.
+
+“AH! STOP DOING THAT!”
+
+Paxman and Sam burst out laughing.
+
+Bob's face turned red.
+
+“One day,” he growled, “I'm going to make you three regret laughing at me!”
+
+He stormed away, nearly knocking over a LEGO traffic cone.
+
+Tim watched him go.
+
+“What's his problem?”
+
+“Probably everything,” Sam replied.
+
+The three friends laughed.
+
+But none of them noticed the strange figure watching them from the top of a nearby building.
+
+The figure was holding something that glowed bright blue.
+
+And it was pointed directly at Action City.
+
+
+Chapter Two: The Blue Remote
+
+The strange figure stood on top of the building, holding the glowing blue remote control.
+
+Down below, Tim, Paxman, and Sam were still laughing about Bob Jerkalot.
+
+“Did you see his face?” Paxman chuckled.
+
+“Yeah!” Sam replied.
+
+Suddenly, the strange figure pointed the remote at the city.
+
+“Let's see what this does.”
+
+He pressed a button.
+
+A bright blue beam shot across the streets and struck a building.
+
+Nothing happened.
+
+The strange figure frowned.
+
+“Hmm. Maybe this button?”
+
+He pressed another button.
+
+This time, a giant blue screen appeared above Action City.
+
+On the screen was a picture of Batman.
+
+“BATMAN?” Paxman shouted.
+
+The entire city stopped and looked up.
+
+The screen began showing Batman's secret location.
+
+“Wait a minute,” Sam said. “Is that Batman's house?”
+
+Tim scratched his head.
+
+“Why is some random guy showing us Batman's house?”
+
+The strange figure pressed another button.
+
+Suddenly, Batman's secret identity appeared on the screen.
+
+Everyone in Action City gasped.
+
+“BATMAN LIVES HERE?” a Klikbot shouted.
+
+Batman stepped out of his house and looked up at the screen.
+
+“Oh, no.”
+
+People began crowding around him.
+
+“Are you really Batman?”
+“Why didn't you tell us?”
+“Can you show us your gadgets?”
+
+Batman became so embarrassed that he packed his things and left Action City.
+
+Paxman stared at the strange figure.
+
+“Who IS that guy?”
+
+“I don't know,” Sam replied. “But that remote control is dangerous.”
+
+Tim looked at the blue device.
+
+“We need to find out what it does before he presses another button.”
+
+The three friends began searching for the strange figure.
+
+Meanwhile, the figure disappeared into the shadows.
+
+He smiled and pressed another button.
+
+Far away, in a land filled with stuffed animals, a giant alarm began ringing.
+
+The president of Stuffy Land opened his eyes.
+
+“Finally,” he said. “It's time.”
+
+Back in Action City, Paxman, Sam, and Tim were still searching.
+
+They had no idea that a stuffed animal army was preparing to invade.
+
+And they had no idea that the blue remote control was the key to everything.
+
+
+Chapter Three: The Invasion
+
+Batman was gone.
+The blue remote control had exposed his secret identity, and he had become so embarrassed that he left Action City.
+Without its only superhero, the city was defenseless.
+
+A couple of minutes later, a strange sight appeared in the middle of Action City.
+
+A giant stuffed animal suddenly appeared in the street. It was a teddy bear wearing a golden crown.
+
+The teddy bear looked around.
+
+“Is this Action City?” he asked.
+
+The president of Action City rushed over.
+
+“What are you doing here?”
+
+The teddy bear stood tall.
+
+“I am the president of Stuffy Land!”
+
+The president of Action City frowned.
+
+“I thought we had a deal! We stay on our land, and you stay at yours!”
+
+The stuffed animal president crossed his arms.
+
+“Well, if you won't let us come here to visit, this means war!”
+
+He raised his paw.
+
+“STUFFY ARMY! CHARGE!”
+
+Suddenly, thousands of stuffed animals poured into the streets.
+
+Teddy bears, rabbits, pandas, elephants, and other stuffed animals charged into Action City.
+
+“THEY'RE INVADING!” someone screamed.
+
+The Action City army gathered as quickly as possible.
+
+Klikbots, wrestlers, LEGO soldiers, Star Wars figures, ordinary action figures, and other fighters lined up to defend their homes.
+
+The president of Action City climbed onto a LEGO platform.
+
+“Action City army!” he shouted.
+
+Everyone turned toward him.
+
+“CHARGE!”
+
+The army rushed forward.
+
+The stuffed animals charged from the opposite direction.
+
+The two armies collided, and chaos spread throughout the city.
+
+Paxman and Sam ducked behind a barricade.
+
+“Where's Tim?” Sam shouted.
+
+“I don't know!” Paxman yelled back. “He was at his house when the invasion started!”
+
+The stuffed animals had attacked Tim's house first.
+
+Tim was trapped beneath some fallen furniture and badly hurt.
+
+“Come on,” he whispered. “I have to get out of here.”
+
+He gathered all the strength he had left.
+
+“Teleport!”
+
+ZAP!
+
+Tim disappeared from his house and reappeared outside.
+
+He collapsed onto the ground.
+
+“I made it,” he whispered.
+
+A local action figure spotted him.
+
+“THERE'S SOMEONE HURT OVER HERE!”
+
+Several locals rushed toward Tim.
+
+“We need to get him to the medical-supply house!” one of them shouted.
+
+They carefully lifted him and carried him through the streets.
+
+Within a minute, they reached a house packed with medical supplies.
+
+The locals carried Tim inside and began preparing to treat him.
+
+Meanwhile, Paxman and Sam were still searching for their friend.
+
+They had no idea that Tim had been found.
+
+And the battle for Action City was far from over.
+
+
+Chapter Four: The Bunker
+
+Months had passed since the invasion of Action City, but the war was still growing stronger.
+
+Tim was still recovering from his injuries. He could almost stand on his own, and he was getting stronger every day.
+
+One morning, one of the doctors walked into his room.
+
+“Tim, you're doing really well,” she said. “But we have other plans for you.”
+
+“What do you mean?” Tim asked.
+
+“You'll be staying with us until this war is over. We have a bunker full of food and supplies. If this house is ever invaded, that's where we'll go.”
+
+“A bunker?” Tim asked.
+
+“That's right. And it's much bigger than you might think!”
+
+Tim decided to check it out.
+
+He followed the doctor through a secret door and down a long staircase.
+
+When he reached the bottom, his mouth dropped open.
+
+“WHOA!”
+
+The bunker had five entire levels!
+
+There was a room for every patient, and every room had a king-sized bed, a computer, and plenty of space.
+
+“This place is incredible!” Tim exclaimed.
+
+But that wasn't even the best part.
+
+Every level had its own self-service buffet.
+
+There was pizza, burgers, sandwiches, fresh fruit, desserts, and all kinds of delicious food.
+
+Tim took a bite of a sandwich.
+
+“This is the best food I've ever tasted!”
+
+The doctor smiled.
+
+“I'm glad you like it.”
+
+Tim looked around at the comfortable rooms.
+
+Then he suddenly stopped smiling.
+
+“My friends,” he said quietly.
+
+“What about them?” the doctor asked.
+
+“They're probably looking for me. I can't stay in a luxury room while they're out there in pain, searching for me. They might even be sleeping on the streets!”
+
+The doctor placed a hand on his shoulder.
+
+“It's okay, Tim. If your friends need help, they can stay here too.”
+
+“Really?”
+
+“Of course. I'll find them.”
+
+Tim smiled with relief.
+
+“Thank you!”
+
+He was still a little worried about Paxman and Sam, but at least he knew they would have somewhere safe to stay.
+
+That night, Tim climbed into his king-sized bed and tried to fall asleep.
+
+Eventually, he drifted off.
+
+
+Chapter Five: The Dream
+
+Tim suddenly found himself standing on top of a massive mountain.
+
+Snow covered the peaks around him, and a freezing wind blew against his face.
+
+“Where am I?” Tim whispered.
+
+He looked around.
+
+There was no sign of Action City. No doctors. No bunker. No hospital.
+
+Just mountains stretching as far as he could see.
+
+Then he heard a familiar voice.
+
+“TIM!”
+
+Tim spun around.
+
+“PAXMAN? SAM?”
+
+Far away, on the other side of a deep valley, stood his two best friends.
+
+“TIM! HELP US!” Sam shouted.
+
+Tim tried to run toward them, but the ground beneath his feet suddenly disappeared.
+
+He fell through the air.
+
+“AAAAHHHH!”
+
+Just before he hit the ground, everything went completely still.
+
+Tim was floating in midair.
+
+Then, slowly, he rose back onto the mountain.
+
+“What just happened?” he whispered.
+
+A loud laugh echoed through the clouds.
+
+“HAHAHAHAHA!”
+
+Tim looked up.
+
+A figure was flying toward him.
+
+It was Superman!
+
+But something was wrong.
+
+Superman wasn't wearing his usual friendly expression. He was holding the glowing blue remote control.
+
+Tim took a step backward.
+
+“Superman? What are you doing with that?”
+
+Superman smiled.
+
+“Hello, Tim. I've been waiting for you.”
+
+“Where are Paxman and Sam?”
+
+Superman pointed toward the other side of the mountain.
+
+Tim looked over.
+
+Paxman and Sam were standing on a narrow ledge.
+
+“TIM!” Paxman yelled. “GET US OUT OF HERE!”
+
+Tim turned back toward Superman.
+
+“Let them go!”
+
+Superman held up the remote.
+
+“I'm afraid I can't do that.”
+
+He pressed a button.
+
+Paxman and Sam suddenly began moving toward the edge of the mountain, even though they were trying to stop themselves.
+
+“WHAT'S HAPPENING?” Paxman screamed.
+
+Sam grabbed his friend's arm.
+
+“PAXMAN! HOLD ON!”
+
+But the remote kept pulling them forward.
+
+“STOP!” Tim shouted.
+
+He tried to teleport to them.
+
+“TELEPORT!”
+
+ZAP!
+
+Tim disappeared.
+
+But instead of appearing beside his friends, he reappeared on the opposite side of the mountain.
+
+“What?” Tim gasped.
+
+Superman laughed.
+
+“The remote can interfere with your teleportation!”
+
+Tim clenched his fists.
+
+“Let them go!”
+
+Superman pressed another button.
+
+Paxman and Sam began sliding down the mountain.
+
+“TIM!” Sam cried.
+
+“HELP!”
+
+Tim ran as fast as he could.
+
+He jumped over rocks, scrambled across the snow, and tried desperately to reach them.
+
+But every time he got close, the remote sent him somewhere else.
+
+“STOP MOVING ME!” Tim yelled.
+
+Superman simply smiled.
+
+“You can't save them, Tim.”
+
+Paxman and Sam reached the edge of a steep slope.
+
+Tim could see the grassy hillside below.
+
+“PAXMAN! SAM! HEAD TOWARD THE GRASS!” he shouted.
+
+They tried to steer themselves toward the grassy slope.
+
+“WE'RE TRYING!” Sam yelled.
+
+Superman pressed the button again.
+
+The two friends tumbled down the mountainside.
+
+“NOOOOO!” Tim screamed.
+
+He tried to teleport to them one more time.
+
+ZAP!
+
+This time, he appeared beside Superman.
+
+Tim grabbed the remote.
+
+“GIVE ME THAT!”
+
+Superman pulled it away.
+
+“You're too late!”
+
+Tim looked down the mountain.
+
+Paxman and Sam were disappearing into the distance.
+
+“PAXMAN! SAM!”
+
+Then the sky turned black.
+
+The mountain began to shake.
+
+Superman and the remote vanished.
+
+Tim was left standing alone.
+
+“Guys?” he whispered.
+
+He heard a faint voice.
+
+“Tim...”
+
+He turned around.
+
+Paxman and Sam were standing behind him, covered in bandages.
+
+“Tim,” Sam said sadly, “you couldn't save us.”
+
+Tim shook his head.
+
+“No... no, this can't be happening!”
+
+The mountain began crumbling beneath his feet.
+
+“PAXMAN! SAM!”
+
+Tim reached for them.
+
+But they vanished into a cloud of blue light.
+
+Tim screamed.
+
+“NOOOOOOO!”
+
+Suddenly, he woke up.
+
+“AHHHHH!”
+
+He sat upright in his bed, breathing heavily.
+
+His heart was pounding.
+
+Then he heard a familiar voice.
+
+“Tim?”
+
+He slowly opened his eyes.
+
+Paxman and Sam were sitting beside his bed.
+
+Both were covered in bandages.
+
+Tim stared at them.
+
+“Guys...?”
+
+“You guys!” Tim exclaimed. “You did that for me?”
+
+Sam nodded.
+
+“Yeah. We literally got controlled by a remote and fell off a mountain.”
+
+Tim's eyes widened.
+
+“WHAT?”
+
+“It's a long story,” Sam said.
+
+Paxman chuckled.
+
+“Luckily, we went down the grassy part of the mountain. Otherwise, we might not have survived.”
+
+Tim looked at their bandages.
+
+“But why were you even there?”
+
+Sam looked at him.
+
+“We were looking for you, Tim.”
+
+Tim's expression changed.
+
+“You were looking for me?”
+
+“Of course,” Paxman replied. “You're our friend.”
+
+Tim smiled, but then he remembered his dream.
+
+“Guys... I think I know who might be behind all of this.”
+
+“Who?” Sam asked.
+
+Tim looked toward the window.
+
+“Superman.”
+
+Paxman and Sam stared at him.
+
+“Superman?” Paxman repeated.
+
+Tim nodded.
+
+“And I think the blue remote is still out there.”
+
+
+Chapter Six: Superman
+
+The next day, something strange was happening high above Action City.
+
+Superman was flying through the sky with the glowing blue remote in his hand.
+
+Down below, an innocent kid was walking through the city.
+
+Superman pointed the remote at him.
+
+A blue light flashed.
+
+The kid suddenly stopped.
+
+His eyes looked blank.
+
+He was being controlled by the remote.
+
+Superman pointed toward a stuffed animal standing nearby.
+
+“Go!” Superman commanded.
+
+The kid slowly walked toward the stuffed animal.
+
+People nearby started noticing what was happening.
+
+“What's wrong with that kid?” someone asked.
+
+Tim looked up from the street.
+
+“Wait... that's the remote!”
+
+Superman flew higher into the sky.
+
+But suddenly, the remote slipped out of his hand.
+
+“NO!”
+
+The blue remote fell through the air.
+
+It hit the ground.
+
+CRACK!
+
+The remote broke into several pieces.
+
+A huge blue flash spread across Action City.
+
+Everyone who had been controlled by the remote suddenly snapped back to normal.
+
+The kid looked around.
+
+“Where am I?”
+
+The stuffed animal looked confused.
+
+“What just happened?”
+
+Paxman and Sam looked at each other.
+
+“The remote!” Paxman shouted.
+
+“It broke!” Sam yelled.
+
+All across the city, people realized what had happened.
+
+“We're free!”
+
+“We're not being controlled anymore!”
+
+The Action City army stopped fighting.
+
+The stuffed animal army stopped fighting too.
+
+Everyone began celebrating.
+
+The streets filled with cheering, music, food, and decorations.
+
+Someone even brought out a giant cake.
+
+“We're finally free!” the president of Action City shouted.
+
+The people of Action City threw a huge party.
+
+After everything they had been through, it was the biggest celebration the city had ever seen.
+
+The stuffed animals also decided to end the war.
+
+The president of Stuffy Land stood in front of his army.
+
+“Everyone, we're going home!”
+
+The stuffed animal army marched all the way back to Stuffy Land.
+
+For the first time in months, Action City was peaceful.
+
+But there was one problem.
+
+Everyone seemed to forget about Superman.
+
+Everyone except Tim.
+
+While everyone else was celebrating, Tim stood quietly at the edge of the city.
+
+He looked up at the sky.
+
+“Where did Superman go?”
+
+Paxman walked over.
+
+“Tim, come on! The party's starting!”
+
+Tim didn't move.
+
+“I don't think this is over.”
+
+Sam joined them.
+
+“What do you mean?”
+
+Tim pointed toward the sky.
+
+“The remote is broken... but Superman is still out there.”
+
+Paxman and Sam looked at each other.
+
+The celebration continued behind them.
+
+But high above the city, a tiny figure disappeared into the clouds.
+
+Superman was still on the loose.
+
+And Tim knew it.
+
+
+Chapter Seven: Superman Plans
+
+Superman knew exactly where to go.
+
+Far away from Action City was a forgotten city called Zytoz. Hundreds of years ago, alien toys had roamed the city. Now it was abandoned and almost completely forgotten.
+
+Deep inside Zytoz, Superman had built a secret bunker.
+
+He flew into the bunker and shut the giant metal door behind him.
+
+“This is the perfect place,” Superman said.
+
+Inside the bunker were computers, tools, wires, and strange machines. Superman walked over to a large table and placed the broken blue remote on it.
+
+“The remote may be broken,” he said. “But I can build a new one.”
+
+Superman began making plans for a new remote. He drew designs on a computer and gathered everything he needed.
+
+But before he could put his plan into action, Superman realized something.
+
+“I need followers,” he said.
+
+He couldn't take over Action City by himself.
+
+Superman opened a secret map of the toy world. He began looking for figures who might join him.
+
+“I need an army,” Superman said. “An army that will follow my orders.”
+
+He searched through old records from Zytoz and discovered that there were still groups of toys living in forgotten places.
+
+Superman began writing down their locations.
+
+Then he came up with another part of his plan.
+
+He would disguise himself as a normal action figure wearing a detective's coat. He could travel around Action City and other toy cities without anyone realizing who he really was.
+
+“If anyone asks who I am,” Superman said, putting on the detective's coat, “I'll tell them I'm a detective investigating the broken remote.”
+
+Superman looked at himself in a mirror.
+
+Nobody would recognize him.
+
+But first, he needed followers.
+
+And Superman already knew where to start looking.
+
+
+Chapter Eight: The Followers
+
+Superman put on his detective coat and left his bunker.
+
+He traveled to Action City, making sure nobody recognized him. He eventually arrived at a coffee shop where he was supposed to meet some people he knew.
+
+They were people who wanted power.
+
+Superman sat down with them at a table in the back of the coffee shop.
+
+“I have a plan,” Superman said.
+
+The others listened carefully.
+
+“We all want the same thing,” one of them said. “Power.”
+
+Superman nodded.
+
+“But we can't do it alone,” another follower said.
+
+“That’s why I called you here,” Superman replied. “We need to work together.”
+
+They talked for a long time about their plans. Eventually, they decided that Superman's secret bunker in Zytoz would become their headquarters.
+
+“Then that's where we'll meet,” Superman said.
+
+They agreed that their next attack would happen on October 3.
+
+After they finished talking, they quietly left the coffee shop.
+
+One by one, they traveled to Superman's bunker in Zytoz.
+
+When everyone arrived, they gathered around a large table inside the bunker.
+
+Superman placed the broken blue remote on the table.
+
+“This is where we plan our next move,” he said.
+
+Everyone gathered around the table.
+
+The plan was about to begin.
+
+
+Chapter Nine: The Good Guys Plan
+
+Tim, Paxman, and Sam met up at Phil's Subs.
+
+They got in line and looked at the menu while they waited.
+
+When they reached the counter, Sam went first.
+
+“I’ll have 4 quarts turkey bacon avocado, salt, pepper, mayonnaise, mustard, and shredded lettuce,” Sam said.
+
+Paxman looked at the menu.
+
+“I’ll have a BLT,” he said.
+
+Then Tim said, “I’ll have a turkey sandwich.”
+
+“That’ll be $14.99,” said the waiter.
+
+“I’ll pay,” Paxman said.
+
+They paid for their food, got their sandwiches, and found a table.
+
+Once they sat down, they started planning.
+
+“Superman’s plan will probably be tricky to understand,” Sam said. “So we need a plan that’s tricky for him to understand.”
+
+Paxman thought for a moment.
+
+“How about we drop a piece of paper on the ground that has a fake plan?” Paxman said. “Superman will try to stop that from happening while we look for his secret plans. Then we can destroy them while Superman is trying to stop something that isn't happening.”
+
+Sam nodded.
+
+“That could work,” he said. “Let’s have the fake plans somewhere Superman will find it easily.”
+
+Tim smiled.
+
+“Then he'll be too busy stopping the fake plan to notice what we're really doing.”
+
+The three friends looked at each other.
+
+They finally had a plan.
+
+
+Chapter Ten: The Last Battle
+
+The good guys' plan worked.
+
+Superman saw the piece of paper on the ground and got distracted. While he was looking at the fake plans, Tim, Paxman, and Sam made it to Superman's bunker.
+
+They started looking through his plans.
+
+Then Sam found a strange machine.
+
+“Hey guys, look! It's probably what Superman has been using to make the remote!”
+
+“Come on,” Sam said. “Let's all punch it at the same time. It will probably break it!”
+
+They all punched the machine at the same time.
+
+Suddenly, they got trapped.
+
+“What's happening?” Tim said.
+
+Right then, Superman walked through the door.
+
+“I knew something was fishy when I went to the coffee shop and saw a piece of paper on the ground with secret plans. So I decided to make fake plans of my own, and now I have you trapped in a liquid that will disintegrate your bodies!”
+
+“Well, gotta take over the world,” Superman said.
+
+Superman left the room.
+
+“Wait!” Tim said. “I can teleport out of here! Then I can teleport you guys out too!”
+
+Tim teleported out and then teleported Paxman and Sam out.
+
+“I think I know where he hid the remote,” Tim said. “He probably hid it in a drawer under his desk!”
+
+They found the drawer and discovered the glowing blue remote.
+
+Tim destroyed the remote and then destroyed Superman's real plans.
+
+Suddenly, Superman walked back into the room.
+
+“Forgot my remote,” Superman said.
+
+Tim looked at him.
+
+“We escaped, and you're going to jail.”
+
+Tim grabbed a gun from his pocket.
+
+Superman suddenly ran toward Tim.
+
+“Okay! Okay! I will do it!” Superman said.
+
+Superman stopped and followed Tim toward the jail.
+
+Soon, everything was back to normal.
+
+Paxman smiled.
+
+“Finally, Superman is gone.”
+
+Tim, Paxman, and Sam looked at each other.
+
+They had saved Action City.
+
+The End`
+
+},
+
 
 dusk:{
 
