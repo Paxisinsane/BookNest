@@ -1,74 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookNest</title>
 
--- BookNest database and PDF storage setup
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#101827,#27405f);color:white}
+header{text-align:center;padding:30px 20px;background:rgba(0,0,0,.3)}
+header h1{margin:0 0 8px;font-size:38px}
+header p{margin:0;color:#d7e5f5;font-size:17px}
+.nav{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+main{max-width:1050px;margin:auto;padding:30px 18px}
+.author-group{background:rgba(255,255,255,.08);border-radius:18px;padding:20px;margin-bottom:24px}
+.author-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}
+.author-heading h2{margin:0}
+.author-heading span{background:rgba(255,255,255,.14);padding:7px 12px;border-radius:20px;color:#d7e5f5;font-size:14px}
+.author-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card,.reader,.form-section,.account-box{background:white;color:#172033;border-radius:16px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h3{margin-top:0}
+.author{color:#596579;margin-bottom:18px}
+button{border:0;border-radius:10px;padding:11px 16px;background:#27405f;color:white;cursor:pointer;font-size:15px}
+button:hover{opacity:.9}
+.reader,.form-section{display:none}
+.account-section{display:none;max-width:600px;margin:auto}
+.back{margin-bottom:20px}
+.story{white-space:pre-wrap;line-height:1.75;font-size:17px}
+.note{margin-top:25px;padding:16px;border-left:4px solid #27405f;background:#eef3f8;color:#344054;border-radius:6px}
+label{display:block;margin-top:12px}
+input,textarea{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ccd3dc;border-radius:8px;font:inherit}
+input:focus,textarea:focus{outline:2px solid #27405f}
+.required{color:#b42318}
+.error{display:none;margin-top:15px;padding:12px;background:#fdecec;color:#9b1c1c;border-radius:8px}
+.success{display:none;margin-top:20px;padding:16px;border-radius:10px;background:#e8f5e9;color:#205522}
+.small{color:#596579;font-size:14px}
+.account-links{margin-top:18px}
+.account-links button{background:none;color:#27405f;padding:0}
+#loginBox,#loggedInBox{display:none}
+footer{text-align:center;padding:25px;color:#c8d4e2}
+#booknestIntro{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#101c33,#27405f);display:flex;align-items:center;justify-content:center;overflow:hidden;animation:introFadeOut .8s ease 4.9s forwards}
+.intro-title{position:absolute;top:18%;width:100%;text-align:center;color:white;font-size:clamp(34px,6vw,70px);font-weight:800;letter-spacing:2px;opacity:0;animation:titleAppear .8s ease .2s forwards}
+.nest{position:absolute;left:50%;bottom:17%;width:190px;height:90px;transform:translateX(-50%);background:linear-gradient(180deg,#a96f38 0%,#8b5a2b 55%,#65401f 100%);border-radius:50% 50% 45% 45%;box-shadow:inset 0 -12px 0 rgba(70,35,10,.3),0 12px 25px rgba(0,0,0,.3);z-index:5}
+.nest:before{content:"";position:absolute;left:18px;right:18px;top:-12px;height:42px;border-radius:50%;background:#5f3b1d;box-shadow:inset 0 5px 0 rgba(255,255,255,.12);z-index:6}
+.intro-book{position:absolute;width:92px;height:62px;box-sizing:border-box;border:2px solid rgba(255,255,255,.72);border-left:9px solid var(--book-spine,#9a3d32);border-radius:4px 6px 6px 4px;background:linear-gradient(135deg,var(--book-cover,#e7b85b),#241b18);color:#fff8e8;text-shadow:0 1px 2px rgba(0,0,0,.55);font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),0 8px 16px rgba(0,0,0,.3);font-size:13px;z-index:2;transform-style:preserve-3d}
+.intro-book:after{content:"";position:absolute;right:-7px;top:4px;width:6px;height:calc(100% - 8px);border-radius:0 3px 3px 0;background:repeating-linear-gradient(180deg,#fff9e9 0 2px,#d8c9a9 2px 3px);box-shadow:1px 1px 2px rgba(0,0,0,.35)}
+.book1{--book-cover:#b84d43;--book-spine:#71302c;left:8%;top:15%;animation:fly1 2.8s cubic-bezier(.2,.8,.2,1) .7s forwards}
+.book2{--book-cover:#315e91;--book-spine:#1d3c61;left:75%;top:12%;animation:fly2 2.8s cubic-bezier(.2,.8,.2,1) .9s forwards}
+.book3{--book-cover:#b58a32;--book-spine:#75551d;left:42%;top:3%;animation:fly3 2.7s cubic-bezier(.2,.8,.2,1) 1.1s forwards}
+.book4{--book-cover:#477653;--book-spine:#294b34;left:2%;top:55%;animation:fly4 2.7s cubic-bezier(.2,.8,.2,1) 1.3s forwards}
+.book5{--book-cover:#79549a;--book-spine:#4d3265;left:84%;top:52%;animation:fly5 2.7s cubic-bezier(.2,.8,.2,1) 1.5s forwards}
+@keyframes fly1{0%{left:8%;top:15%;transform:rotate(-18deg) scale(1)}20%{transform:rotate(18deg) scale(1.05)}40%{transform:rotate(-18deg) scale(.95)}60%{transform:rotate(18deg) scale(1.05)}80%{transform:rotate(-10deg) scale(.9)}100%{left:calc(50% - 49px);top:calc(83% - 112px);transform:rotate(5deg) scale(.75)}}
+@keyframes fly2{0%{left:75%;top:12%;transform:rotate(18deg) scale(1)}20%{transform:rotate(-18deg) scale(1.05)}40%{transform:rotate(18deg) scale(.95)}60%{transform:rotate(-18deg) scale(1.05)}80%{transform:rotate(10deg) scale(.9)}100%{left:calc(50% - 18px);top:calc(83% - 111px);transform:rotate(-5deg) scale(.75)}}
+@keyframes fly3{0%{left:42%;top:3%;transform:rotate(-10deg) scale(1)}20%{transform:rotate(15deg) scale(1.05)}40%{transform:rotate(-15deg) scale(.95)}60%{transform:rotate(15deg) scale(1.05)}80%{transform:rotate(-8deg) scale(.9)}100%{left:calc(50% - 34px);top:calc(83% - 120px);transform:rotate(3deg) scale(.75)}}
+@keyframes fly4{0%{left:2%;top:55%;transform:rotate(20deg) scale(1)}20%{transform:rotate(-20deg) scale(1.05)}40%{transform:rotate(20deg) scale(.95)}60%{transform:rotate(-20deg) scale(1.05)}80%{transform:rotate(12deg) scale(.9)}100%{left:calc(50% - 57px);top:calc(83% - 108px);transform:rotate(-5deg) scale(.75)}}
+@keyframes fly5{0%{left:84%;top:52%;transform:rotate(-20deg) scale(1)}20%{transform:rotate(20deg) scale(1.05)}40%{transform:rotate(-20deg) scale(.95)}60%{transform:rotate(20deg) scale(1.05)}80%{transform:rotate(-12deg) scale(.9)}100%{left:calc(50% - 4px);top:calc(83% - 114px);transform:rotate(5deg) scale(.75)}}
+@keyframes titleAppear{to{opacity:1;transform:translateY(0)}}
+@keyframes introFadeOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+#requests,#adminInbox{display:none;background:white;color:#172033;border-radius:16px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#requests{max-width:720px;margin:0 auto}
+#adminInbox{max-width:900px;margin:0 auto}
+.request-card{border:1px solid #d7dee8;border-radius:12px;padding:16px;margin:14px 0;background:#f8fafc;color:#172033}
+.request-card h3{margin:0 0 8px}
+.request-card p{overflow-wrap:anywhere}
+.request-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.request-actions button{margin:0}
+.status-pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8eef7;color:#27405f;font-size:13px}
+#bookPdfViewer{display:none;width:100%;height:75vh;border:1px solid #ccd3dc;border-radius:8px;background:#f3f4f6}
+#approvedBooksGroup{display:none}
+#requestFile{background:#f8fafc}
+</style>
 
-alter table public.book_requests
-  add column if not exists user_id uuid references auth.users(id) on delete cascade,
-  add column if not exists file_path text,
-  add column if not exists file_name text,
-  add column if not exists status text not null default 'pending',
-  add column if not exists public_file_path text;
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;var fallback=document.createElement('script');fallback.src='https://unpkg.com/@supabase/supabase-js@2';document.head.appendChild(fallback);"></script>
+</head>
 
-alter table public.book_requests enable row level security;
+<body>
 
-drop policy if exists "Anyone can submit book requests" on public.book_requests;
-drop policy if exists "Only admins can read book requests" on public.book_requests;
-drop policy if exists "BookNest users can submit their own requests" on public.book_requests;
-drop policy if exists "Users can read own requests, admins all, and everyone approved" on public.book_requests;
-drop policy if exists "Only BookNest admin can update requests" on public.book_requests;
+<div id="booknestIntro" aria-label="BookNest opening animation">
+<div class="intro-title">📚 BookNest</div>
+<div class="intro-book book1">BOOK</div>
+<div class="intro-book book2">BOOK</div>
+<div class="intro-book book3">BOOK</div>
+<div class="intro-book book4">BOOK</div>
+<div class="intro-book book5">BOOK</div>
+<div class="nest"></div>
+</div>
 
-create policy "BookNest users can submit their own requests"
-on public.book_requests for insert to authenticated
-with check (
-  auth.uid() = user_id
-  and status = 'pending'
-  and public_file_path is null
-);
+<header>
+<h1>📚 BookNest</h1>
+<p>A place where readers can discover books and authors can submit their stories.</p>
+<div class="nav">
+<button onclick="showLibrary()">📚 Browse Books</button>
+<button onclick="showSubmit()">✍️ Submit Your Book</button>
+<button onclick="openProtectedArea('requests')">📨 Book Requests</button>
+<button id="adminButton" onclick="openProtectedArea('admin')" style="background:#8b2635;">🔐 Admin Inbox</button>
+<button id="accountButton" onclick="showAccount()">👤 Create Account / Log In</button>
+<button id="logoutButton" onclick="logout()" style="display:none;background:#8b2635;">Log Out</button>
+</div>
+</header>
 
-create policy "Users can read own requests, admins all, and everyone approved"
-on public.book_requests for select to anon, authenticated
-using (
-  status = 'approved'
-  or auth.uid() = user_id
-  or lower((select auth.jwt() ->> 'email')) = 'paxisinsane@gmail.com'
-);
+<main>
 
-create policy "Only BookNest admin can update requests"
-on public.book_requests for update to authenticated
-using (lower((select auth.jwt() ->> 'email')) = 'paxisinsane@gmail.com')
-with check (lower((select auth.jwt() ->> 'email')) = 'paxisinsane@gmail.com');
+<section id="library">
 
-insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values
-  ('book-request-files', 'book-request-files', false, 20971520, array['application/pdf']),
-  ('book-library', 'book-library', true, 20971520, array['application/pdf'])
-on conflict (id) do update
-set public = excluded.public,
-    file_size_limit = excluded.file_size_limit,
-    allowed_mime_types = excluded.allowed_mime_types;
+<div class="author-group">
+<div class="author-heading"><h2>📚 Sam Milne</h2><span>2 books</span></div>
+<div class="author-books">
+<div class="card">
+<h3>The Dusk Buster Adventures</h3>
+<div class="author">By Sam Milne</div>
+<button onclick="openBook('dusk')">Read Book</button>
+</div>
+<div class="card">
+<h3>Action City</h3>
+<div class="author">By Paxman and Sam</div>
+<button onclick="openBook('action')">Read Book</button>
+</div>
+</div>
+</div>
 
-drop policy if exists "Users upload their own BookNest request PDFs" on storage.objects;
-create policy "Users upload their own BookNest request PDFs"
-on storage.objects for insert to authenticated
-with check (
-  bucket_id = 'book-request-files'
-  and (storage.foldername(name))[1] = auth.uid()::text
-);
+<div class="author-group">
+<div class="author-heading"><h2>📚 Community Books</h2><span>Approved books</span></div>
+<div id="approvedBooksGroup">
+<div id="approvedBooksList" class="author-books"></div>
+</div>
+<p id="noCommunityBooks" class="small">Approved community books will appear here.</p>
+</div>
 
-drop policy if exists "Owners and admin can read BookNest request PDFs" on storage.objects;
-create policy "Owners and admin can read BookNest request PDFs"
-on storage.objects for select to authenticated
-using (
-  bucket_id = 'book-request-files'
-  and (
-    (storage.foldername(name))[1] = auth.uid()::text
-    or lower((select auth.jwt() ->> 'email')) = 'paxisinsane@gmail.com'
-  )
-);
+<div class="author-group">
+<div class="author-heading"><h2>📚 BookNest Library</h2><span>More stories</span></div>
+<div class="author-books">
+<div class="card">
+<h3>The Mystery of Blackwood Island</h3>
+<div class="author">A BookNest story</div>
+<button onclick="openBook('blackwood')">Read Book</button>
+</div>
+<div class="card">
+<h3>The Clockwork Lighthouse</h3>
+<div class="author">A BookNest story</div>
+<button onclick="openBook('lighthouse')">Read Book</button>
+</div>
+</div>
+</div>
 
-drop policy if exists "Only BookNest admin can publish library PDFs" on storage.objects;
-create policy "Only BookNest admin can publish library PDFs"
-on storage.objects for insert to authenticated
-with check (
-  bucket_id = 'book-library'
-  and lower((select auth.jwt() ->> 'email')) = 'paxisinsane@gmail.com'
-);
+</section>
+
+<section id="reader" class="reader">
+<button class="back" onclick="showLibrary()">← Back to Library</button>
+<h2 id="bookTitle"></h2>
+<div id="bookAuthor" class="author"></div>
+<div id="bookStory" class="story"></div>
+</section>
+
+<section id="submitSection" class="form-section">
+<button class="back" onclick="showLibrary()">← Back to Library</button>
+<h2>✍️ Submit Your Book</h2>
+<p>Share your book with BookNest!</p>
+<form id="submitForm">
+<label for="submitTitle">Book title</label>
+<input id="submitTitle" required>
+<label for="submitAuthor">Author name</label>
+<input id="submitAuthor" required>
+<label for="submitDescription">Description</label>
+<textarea id="submitDescription" rows="4" required></textarea>
+<button type="submit">Submit Book</button>
+</form>
+<div id="submitSuccess" class="success">Thanks! Your submission has been received.</div>
+<p class="small">Submissions are sent to the BookNest team for review.</p>
+</section>
+
+<section id="accountSection" class="account-section">
+<button class="back" onclick="showLibrary()">← Back to Library</button>
+<div class="account-box">
+<h2>👤 BookNest Account</h2>
+<div id="signupBox">
+<h3>Create Account</h3>
+<form id="signupForm">
+<label for="signupName">Your name</label>
+<input id="signupName" required>
+<label for="signupEmail">Email</label>
+<input id="signupEmail" type="email" required>
+<label for="signupPassword">Password</label>
+<input id="signupPassword" type="password" minlength="6" required>
+<button type="submit">Create Account</button>
+</form>
+<p class="small">Already have an account? <button type="button" onclick="showLogin()">Log in</button></p>
+</div>
+<div id="loginBox">
+<h3>Log In</h3>
+<form id="loginForm">
+<label for="loginEmail">Email</label>
+<input id="loginEmail" type="email" required>
+<label for="loginPassword">Password</label>
+<input id="loginPassword" type="password" required>
+<button type="submit">Log In</button>
+</form>
+<p class="small">Need an account? <button type="button" onclick="showSignup()">Create one</button></p>
+</div>
+<div id="loggedInBox">
+<h3>You are logged in!</h3>
+<p id="accountEmail"></p>
+<button onclick="logout()">Log Out</button>
+</div>
+<div id="accountError" class="error"></div>
+<div id="accountSuccess" class="success"></div>
+</div>
+</section>
+
+<section id="accessGate" class="form-section">
+<button class="back" onclick="showLibrary()">← Back to Library</button>
+<div class="account-box">
+<h2>🔐 Protected BookNest Area</h2>
+<p>Enter the BookNest access code to continue.</p>
+<form id="accessCodeForm">
+<label for="accessCodeInput">Access code</label>
+<input id="accessCodeInput" type="password" required>
+<button type="submit">Unlock</button>
+</form>
+<div id="accessCodeError" class="error"></div>
+</div>
+</section>
+
+<section id="requests">
+<button class="back" onclick="showLibrary()">← Back to Library</button>
+<h2>📨 Book Requests</h2>
+<p>Upload a PDF book for the BookNest team to review.</p>
+<p id="requestLoginNotice" class="small"></p>
+<form id="requestForm">
+<label for="requestTitle">Book title <span class="required">*</span></label>
+<input id="requestTitle" required maxlength="120">
+<label for="requestAuthor">Author name</label>
+<input id="requestAuthor" maxlength="120">
+<label for="requestReason">Why should this book be added?</label>
+<textarea id="requestReason" rows="3" maxlength="1000"></textarea>
+<label for="requestFile">Book PDF <span class="required">*</span></label>
+<input id="requestFile" type="file" accept="application/pdf,.pdf" required>
+<p class="small">PDF only. Maximum file size: 20 MB.</p>
+<button id="requestSubmitButton" type="submit">Upload Book & Send Request</button>
+</form>
+<div id="requestError" class="error"></div>
+<div id="requestSuccess" class="success"></div>
+</section>
+
+<section id="adminInbox">
+<button class="back" onclick="showLibrary()">← Back to Library</button>
+<h2>🔐 Admin Inbox</h2>
+<p>Review submitted books. Approving a book publishes it to Community Books.</p>
+<button onclick="loadAdminRequests()">Refresh Requests</button>
+<div id="adminRequestList" style="margin-top:18px">Loading requests...</div>
+</section>
+
+<section id="communityPdfReader" class="reader">
+<button class="back" onclick="showLibrary()">← Back to Library</button>
+<h2 id="communityPdfTitle">Community Book</h2>
+<p id="communityPdfAuthor" class="author"></p>
+<iframe id="bookPdfViewer" title="Community book PDF"></iframe>
+</section>
+
+</main>
+
+<footer>BookNest — A home for stories and readers.</footer>
+
+<script>
+/* SUPABASE CONFIGURATION */
+const SUPABASE_URL="https://coadhxvsrnrubdhvsumd.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_HZmool6OuhDyA2-ArzNjvw_uPbfnUDP";
+const ADMIN_EMAIL="paxisinsane@gmail.com";
+const BOOKNEST_ACCESS_CODE="Paxman Joseph Gadd";
+const REQUEST_BUCKET="book-request-files";
+const LIBRARY_BUCKET="book-library";
+const MAX_PDF_SIZE=20*1024*1024;
+
+let sb=null;
+let currentUser=null;
+let protectedAreasUnlocked=false;
+let protectedDestination="";
+
+if(window.supabase && window.supabase.createClient){
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+}
+
+/* BOOK CONTENT */
+const books={
+dusk:{
+title:"The Dusk Buster Adventures",
+author:"Sam Milne",
+story:`The Dusk Buster Adventures
+
+This book is part of the BookNest library.
+
+The full story will appear here when the author adds it.`
+},
+action:{
+title:"Action City",
+author:"Paxman and Sam",
+story:`Action City
+
+By Paxman and Sam
+
+Tim, Paxman, and Sam are the main characters.
+
+Tim is known as Teleporting Tim because he can teleport.
+
+Their adventures take them through Action City, where the action figures and stuffed animals have their own worlds.
+
+The story continues in the book!`
+},
+blackwood:{
+title:"The Mystery of Blackwood Island",
+author:"BookNest",
+story:`The Mystery of Blackwood Island
+
+A mysterious island. A strange discovery. An adventure waiting to happen.
+
+The full story will appear here when it is added to BookNest.`
+},
+lighthouse:{
+title:"The Clockwork Lighthouse",
+author:"BookNest",
+story:`The Clockwork Lighthouse
+
+At the edge of the sea stands an unusual lighthouse. Its gears turn, its lights shine, and its secrets are waiting to be discovered.
+
+The full story will appear here when it is added to BookNest.`
+}
+};
+
+/* PAGE NAVIGATION */
+function hideAll(){
+  ["library","reader","submitSection","accountSection","accessGate","requests","adminInbox","communityPdfReader"].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.style.display="none";
+  });
+}
+function showLibrary(){
+  hideAll();
+  document.getElementById("library").style.display="block";
+  loadApprovedBooks();
+  window.scrollTo(0,0);
+}
+function showSubmit(){
+  hideAll();
+  document.getElementById("submitSection").style.display="block";
+  window.scrollTo(0,0);
+}
+function openBook(id){
+  const book=books[id];
+  if(!book) return;
+  hideAll();
+  document.getElementById("bookTitle").textContent=book.title;
+  document.getElementById("bookAuthor").textContent="By "+book.author;
+  document.getElementById("bookStory").textContent=book.story;
+  document.getElementById("reader").style.display="block";
+  window.scrollTo(0,0);
+}
+function showAccount(){
+  hideAll();
+  document.getElementById("accountSection").style.display="block";
+  updateAccountScreen();
+  window.scrollTo(0,0);
+}
+function showSignup(){
+  document.getElementById("signupBox").style.display="block";
+  document.getElementById("loginBox").style.display="none";
+  document.getElementById("loggedInBox").style.display="none";
+}
+function showLogin(){
+  document.getElementById("signupBox").style.display="none";
+  document.getElementById("loginBox").style.display="block";
+  document.getElementById("loggedInBox").style.display="none";
+}
+function updateAccountScreen(){
+  if(currentUser){
+    document.getElementById("signupBox").style.display="none";
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("loggedInBox").style.display="block";
+    document.getElementById("accountEmail").textContent=currentUser.email || "";
+  }else{
+    showSignup();
+  }
+}
+function updateHeader(){
+  document.getElementById("accountButton").style.display=currentUser?"none":"inline-block";
+  document.getElementById("logoutButton").style.display=currentUser?"inline-block":"none";
+}
+function showAccountMessage(type,message){
+  const error=document.getElementById("accountError");
+  const success=document.getElementById("accountSuccess");
+  error.style.display="none";
+  success.style.display="none";
+  if(type==="error"){
+    error.textContent=message;
+    error.style.display="block";
+  }else{
+    success.textContent=message;
+    success.style.display="block";
+  }
+}
+
+/* ACCOUNT SIGNUP AND LOGIN */
+document.getElementById("signupForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+  if(!sb){
+    showAccountMessage("error","BookNest could not connect to Supabase. Refresh the page and try again.");
+    return;
+  }
+  const name=document.getElementById("signupName").value.trim();
+  const email=document.getElementById("signupEmail").value.trim();
+  const password=document.getElementById("signupPassword").value;
+  const {data,error}=await sb.auth.signUp({
+    email,password,options:{data:{full_name:name}}
+  });
+  if(error){
+    showAccountMessage("error",error.message);
+    return;
+  }
+  if(data.user && !data.session){
+    showAccountMessage("success","Your account was created! Check your email for a confirmation link, then come back and log in.");
+  }else{
+    currentUser=data.user;
+    updateHeader();
+    updateAccountScreen();
+    showAccountMessage("success","Your BookNest account is ready!");
+  }
+});
+
+document.getElementById("loginForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+  if(!sb){
+    showAccountMessage("error","BookNest could not connect to Supabase. Refresh the page and try again.");
+    return;
+  }
+  const email=document.getElementById("loginEmail").value.trim();
+  const password=document.getElementById("loginPassword").value;
+  const {data,error}=await sb.auth.signInWithPassword({email,password});
+  if(error){
+    showAccountMessage("error",error.message);
+    return;
+  }
+  currentUser=data.user;
+  updateHeader();
+  updateAccountScreen();
+  showAccountMessage("success","You are logged in!");
+});
+
+async function logout(){
+  if(sb) await sb.auth.signOut();
+  currentUser=null;
+  updateHeader();
+  showLibrary();
+}
+
+/* SESSION UPDATES */
+if(sb){
+  sb.auth.onAuthStateChange((_event,session)=>{
+    currentUser=session?.user || null;
+    updateHeader();
+  });
+}
+
+/* SUBMIT A BOOK */
+document.getElementById("submitForm").addEventListener("submit",function(event){
+  event.preventDefault();
+  document.getElementById("submitSuccess").style.display="block";
+  this.reset();
+});
+
+/* PROTECTED AREAS */
+function openProtectedArea(destination){
+  protectedDestination=destination;
+  hideAll();
+  document.getElementById("accessGate").style.display="block";
+  document.getElementById("accessCodeError").style.display="none";
+  document.getElementById("accessCodeInput").value="";
+  window.scrollTo(0,0);
+}
+
+document.getElementById("accessCodeForm").addEventListener("submit",function(event){
+  event.preventDefault();
+  const entered=document.getElementById("accessCodeInput").value;
+  const error=document.getElementById("accessCodeError");
+  if(entered!==BOOKNEST_ACCESS_CODE){
+    error.textContent="The access code is not correct. Please try again.";
+    error.style.display="block";
+    return;
+  }
+  protectedAreasUnlocked=true;
+  const destination=protectedDestination;
+  document.getElementById("accessCodeInput").value="";
+  continueToProtectedArea(destination);
+});
+
+function continueToProtectedArea(destination){
+  if(destination==="requests") showRequests();
+  else if(destination==="admin") showAdminInbox();
+}
+
+/* BOOK REQUESTS */
+async function showRequests(){
+  if(!sb){
+    alert("BookNest could not connect to Supabase. Check your internet connection and refresh the page.");
+    return;
+  }
+  hideAll();
+  document.getElementById("requests").style.display="block";
+  const notice=document.getElementById("requestLoginNotice");
+  const form=document.getElementById("requestForm");
+  const {data:{user}}=await sb.auth.getUser();
+  currentUser=user;
+  if(!user){
+    form.style.display="none";
+    notice.style.display="block";
+    notice.textContent="You must create a BookNest account or log in before you can request a book. Use the account button at the top of the page.";
+  }else{
+    form.style.display="block";
+    notice.style.display="none";
+  }
+  document.getElementById("requestError").style.display="none";
+  document.getElementById("requestSuccess").style.display="none";
+  updateHeader();
+  window.scrollTo(0,0);
+}
+
+document.getElementById("requestForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+  const errorBox=document.getElementById("requestError");
+  const successBox=document.getElementById("requestSuccess");
+  const submitButton=document.getElementById("requestSubmitButton");
+  errorBox.style.display="none";
+  successBox.style.display="none";
+  const {data:{user},error:userError}=await sb.auth.getUser();
+  if(userError || !user){
+    errorBox.textContent="Please log in before sending a book request.";
+    errorBox.style.display="block";
+    return;
+  }
+  const title=document.getElementById("requestTitle").value.trim();
+  const author=document.getElementById("requestAuthor").value.trim();
+  const reason=document.getElementById("requestReason").value.trim();
+  const file=document.getElementById("requestFile").files[0];
+  if(!file){
+    errorBox.textContent="Choose a PDF file to upload.";
+    errorBox.style.display="block";
+    return;
+  }
+  if(file.size>MAX_PDF_SIZE){
+    errorBox.textContent="That PDF is too large. The maximum file size is 20 MB.";
+    errorBox.style.display="block";
+    return;
+  }
+  if(file.type!=="application/pdf" && !file.name.toLowerCase().endsWith(".pdf")){
+    errorBox.textContent="Please upload a PDF file.";
+    errorBox.style.display="block";
+    return;
+  }
+  submitButton.disabled=true;
+  submitButton.textContent="Uploading...";
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const filePath=user.id+"/"+crypto.randomUUID()+"_"+safeName;
+  try{
+    const {error:uploadError}=await sb.storage.from(REQUEST_BUCKET).upload(filePath,file,{
+      contentType:"application/pdf",upsert:false
+    });
+    if(uploadError) throw uploadError;
+    const {error:insertError}=await sb.from("book_requests").insert({
+      book_title:title,
+      author_name:author || null,
+      requester_name:user.user_metadata?.full_name || "BookNest reader",
+      request_reason:reason || null,
+      user_id:user.id,
+      file_path:filePath,
+      file_name:file.name,
+      status:"pending"
+    });
+    if(insertError){
+      await sb.storage.from(REQUEST_BUCKET).remove([filePath]);
+      throw insertError;
+    }
+    this.reset();
+    successBox.textContent="Your book request was uploaded successfully! It is now waiting for the BookNest admin to review it.";
+    successBox.style.display="block";
+  }catch(err){
+    errorBox.textContent="Could not send the request: "+(err.message || "Unknown error");
+    errorBox.style.display="block";
+  }finally{
+    submitButton.disabled=false;
+    submitButton.textContent="Upload Book & Send Request";
+  }
+});
+
+/* COMMUNITY BOOKS */
+async function loadApprovedBooks(){
+  if(!sb) return;
+  const group=document.getElementById("approvedBooksGroup");
+  const list=document.getElementById("approvedBooksList");
+  const empty=document.getElementById("noCommunityBooks");
+  const {data,error}=await sb.from("book_requests")
+    .select("id,book_title,author_name,public_file_path")
+    .eq("status","approved").order("created_at",{ascending:false});
+  if(error || !data || data.length===0){
+    group.style.display="none";
+    empty.style.display="block";
+    return;
+  }
+  list.replaceChildren();
+  data.forEach(book=>{
+    if(!book.public_file_path) return;
+    const card=document.createElement("div");
+    card.className="card";
+    const heading=document.createElement("h3");
+    heading.textContent=book.book_title;
+    const author=document.createElement("div");
+    author.className="author";
+    author.textContent="By "+(book.author_name || "Community author");
+    const button=document.createElement("button");
+    button.textContent="Read Book";
+    button.addEventListener("click",()=>openCommunityPdf(book.book_title,book.author_name,book.public_file_path));
+    card.append(heading,author,button);
+    list.appendChild(card);
+  });
+  group.style.display=list.children.length?"block":"none";
+  empty.style.display=list.children.length?"none":"block";
+}
+
+async function openCommunityPdf(title,author,path){
+  if(!sb) return;
+  const {data,error}=await sb.storage.from(LIBRARY_BUCKET).createSignedUrl(path,3600);
+  if(error){
+    alert("Could not open this book: "+error.message);
+    return;
+  }
+  hideAll();
+  document.getElementById("communityPdfTitle").textContent=title;
+  document.getElementById("communityPdfAuthor").textContent="By "+(author || "Community author");
+  const viewer=document.getElementById("bookPdfViewer");
+  viewer.src=data.signedUrl;
+  viewer.style.display="block";
+  document.getElementById("communityPdfReader").style.display="block";
+  window.scrollTo(0,0);
+}
+
+/* ADMIN INBOX */
+function isAdmin(){
+  return !!currentUser && (currentUser.email || "").toLowerCase()===ADMIN_EMAIL;
+}
+
+async function showAdminInbox(){
+  if(!sb){
+    alert("BookNest could not connect to Supabase. Check your internet connection and refresh the page.");
+    return;
+  }
+  const {data:{user}}=await sb.auth.getUser();
+  currentUser=user;
+  updateHeader();
+  if(!isAdmin()){
+    alert("Only the BookNest admin can open this page. Log in using the admin email first.");
+    return;
+  }
+  hideAll();
+  document.getElementById("adminInbox").style.display="block";
+  window.scrollTo(0,0);
+  loadAdminRequests();
+}
+
+function addText(parent,tag,text,className){
+  const el=document.createElement(tag);
+  el.textContent=text || "";
+  if(className) el.className=className;
+  parent.appendChild(el);
+  return el;
+}
+
+async function loadAdminRequests(){
+  const list=document.getElementById("adminRequestList");
+  list.textContent="Loading requests...";
+  if(!isAdmin()){
+    list.textContent="Please log in with the BookNest admin account.";
+    return;
+  }
+  const {data,error}=await sb.from("book_requests").select("*").order("created_at",{ascending:false});
+  if(error){
+    list.textContent="Could not load requests: "+error.message;
+    return;
+  }
+  list.replaceChildren();
+  if(!data || data.length===0){
+    list.textContent="There are no book requests yet.";
+    return;
+  }
+  data.forEach(request=>{
+    const card=document.createElement("div");
+    card.className="request-card";
+    addText(card,"h3",request.book_title);
+    addText(card,"p","Author: "+(request.author_name || "Not provided"));
+    addText(card,"p","Requested by: "+(request.requester_name || "BookNest user"));
+    addText(card,"p","Reason: "+(request.request_reason || "No reason provided"));
+    addText(card,"p","File: "+(request.file_name || "PDF upload"));
+    addText(card,"span","Status: "+(request.status || "pending"),"status-pill");
+    const actions=document.createElement("div");
+    actions.className="request-actions";
+    const download=document.createElement("button");
+    download.textContent="Download / Review PDF";
+    download.addEventListener("click",()=>downloadRequestFile(request));
+    actions.appendChild(download);
+    if(request.status!=="approved" && request.status!=="rejected"){
+      const approve=document.createElement("button");
+      approve.textContent="Approve & Publish";
+      approve.addEventListener("click",()=>approveRequest(request));
+      actions.appendChild(approve);
+      const reject=document.createElement("button");
+      reject.textContent="Reject";
+      reject.style.background="#8b2635";
+      reject.addEventListener("click",()=>rejectRequest(request.id));
+      actions.appendChild(reject);
+    }
+    card.appendChild(actions);
+    list.appendChild(card);
+  });
+}
+
+async function downloadRequestFile(request){
+  const tab=window.open("about:blank","_blank");
+  const {data,error}=await sb.storage.from(REQUEST_BUCKET).createSignedUrl(request.file_path,300);
+  if(error){
+    if(tab) tab.close();
+    alert("Could not open the uploaded PDF: "+error.message);
+    return;
+  }
+  if(tab) tab.location=data.signedUrl;
+  else alert("Your browser blocked the new tab. Allow pop-ups for BookNest and try again.");
+}
+
+async function approveRequest(request){
+  if(!isAdmin()) return;
+  if(!confirm("Approve and publish '"+request.book_title+"' so BookNest visitors can read it?")) return;
+  const {data:downloadData,error:downloadError}=await sb.storage.from(REQUEST_BUCKET).download(request.file_path);
+  if(downloadError){
+    alert("Could not retrieve the uploaded PDF: "+downloadError.message);
+    return;
+  }
+  const publishedPath="approved/"+request.id+"_"+(request.file_name || "book.pdf").replace(/[^a-zA-Z0-9._-]/g,"_");
+  const {error:uploadError}=await sb.storage.from(LIBRARY_BUCKET).upload(publishedPath,downloadData,{
+    contentType:"application/pdf",upsert:true
+  });
+  if(uploadError){
+    alert("Could not publish the PDF: "+uploadError.message);
+    return;
+  }
+  const {error:updateError}=await sb.from("book_requests")
+    .update({status:"approved",public_file_path:publishedPath}).eq("id",request.id);
+  if(updateError){
+    alert("The file was copied, but the request status could not be updated: "+updateError.message);
+    return;
+  }
+  alert("Book approved and published in Community Books!");
+  loadAdminRequests();
+}
+
+async function rejectRequest(id){
+  if(!isAdmin() || !confirm("Reject this book request?")) return;
+  const {error}=await sb.from("book_requests").update({status:"rejected"}).eq("id",id);
+  if(error){
+    alert("Could not reject request: "+error.message);
+    return;
+  }
+  loadAdminRequests();
+}
+
+/* START BOOKNEST */
+(async function startBookNest(){
+  if(!sb){
+    currentUser=null;
+    updateHeader();
+    showLibrary();
+    return;
+  }
+  const {data:{user}}=await sb.auth.getUser();
+  currentUser=user;
+  updateHeader();
+  showLibrary();
+})();
+</script>
+
+</body>
+</html>
