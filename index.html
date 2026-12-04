@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,6 +24,7 @@ main{max-width:1050px;margin:auto;padding:30px 18px}
 .author{color:#596579;margin-bottom:18px}
 button{border:0;border-radius:10px;padding:11px 16px;background:#27405f;color:white;cursor:pointer;font-size:15px}
 button:hover{opacity:.9}
+button:disabled{opacity:.6;cursor:not-allowed}
 .reader,.form-section{display:none}
 .account-section{display:none;max-width:600px;margin:auto}
 .back{margin-bottom:20px}
@@ -68,7 +70,7 @@ footer{text-align:center;padding:25px;color:#c8d4e2}
 .status-pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8eef7;color:#27405f;font-size:13px}
 #bookPdfViewer{display:none;width:100%;height:75vh;border:1px solid #ccd3dc;border-radius:8px;background:#f3f4f6}
 #approvedBooksGroup{display:none}
-#requestFile{background:#f8fafc}
+#requestFile,#submitBookFile{background:#f8fafc}
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;var fallback=document.createElement('script');fallback.src='https://unpkg.com/@supabase/supabase-js@2';document.head.appendChild(fallback);"></script>
@@ -158,15 +160,21 @@ footer{text-align:center;padding:25px;color:#c8d4e2}
 <p>Share your book with BookNest!</p>
 <form id="submitForm">
 <label for="submitTitle">Book title</label>
-<input id="submitTitle" required>
+<input id="submitTitle" required maxlength="120">
 <label for="submitAuthor">Author name</label>
-<input id="submitAuthor" required>
+<input id="submitAuthor" required maxlength="120">
 <label for="submitDescription">Description</label>
-<textarea id="submitDescription" rows="4" required></textarea>
-<button type="submit">Submit Book</button>
+<textarea id="submitDescription" rows="4" required maxlength="1000"></textarea>
+
+<label for="submitBookFile">Choose Your Book File <span class="required">*</span></label>
+<input id="submitBookFile" type="file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
+<p class="small">Microsoft Word documents only (.doc or .docx). Maximum file size: 20 MB.</p>
+
+<button id="submitBookButton" type="submit">Submit Book</button>
 </form>
-<div id="submitSuccess" class="success">Thanks! Your submission has been received.</div>
-<p class="small">Submissions are sent to the BookNest team for review.</p>
+<div id="submitError" class="error"></div>
+<div id="submitSuccess" class="success">Thanks! Your book submission has been sent to the BookNest Admin Inbox for review.</div>
+<p class="small">You must be logged in to submit a book. Submissions are reviewed by the BookNest team.</p>
 </section>
 
 <section id="accountSection" class="account-section">
@@ -245,7 +253,7 @@ footer{text-align:center;padding:25px;color:#c8d4e2}
 <section id="adminInbox">
 <button class="back" onclick="showLibrary()">← Back to Library</button>
 <h2>🔐 Admin Inbox</h2>
-<p>Review submitted books. Approving a book publishes it to Community Books.</p>
+<p>Review submitted books. Approving PDF requests publishes them to Community Books. Word submissions can be downloaded for review.</p>
 <button onclick="loadAdminRequests()">Refresh Requests</button>
 <div id="adminRequestList" style="margin-top:18px">Loading requests...</div>
 </section>
@@ -270,6 +278,7 @@ const BOOKNEST_ACCESS_CODE="Paxman Joseph Gadd";
 const REQUEST_BUCKET="book-request-files";
 const LIBRARY_BUCKET="book-library";
 const MAX_PDF_SIZE=20*1024*1024;
+const MAX_BOOK_FILE_SIZE=20*1024*1024;
 
 let sb=null;
 let currentUser=null;
@@ -342,6 +351,8 @@ function showLibrary(){
 function showSubmit(){
   hideAll();
   document.getElementById("submitSection").style.display="block";
+  document.getElementById("submitError").style.display="none";
+  document.getElementById("submitSuccess").style.display="none";
   window.scrollTo(0,0);
 }
 function openBook(id){
@@ -459,11 +470,103 @@ if(sb){
   });
 }
 
-/* SUBMIT A BOOK */
-document.getElementById("submitForm").addEventListener("submit",function(event){
+/* SUBMIT A BOOK - WORD DOCUMENT UPLOAD */
+document.getElementById("submitForm").addEventListener("submit",async function(event){
   event.preventDefault();
-  document.getElementById("submitSuccess").style.display="block";
-  this.reset();
+
+  const errorBox=document.getElementById("submitError");
+  const successBox=document.getElementById("submitSuccess");
+  const submitButton=document.getElementById("submitBookButton");
+
+  errorBox.style.display="none";
+  successBox.style.display="none";
+
+  if(!sb){
+    errorBox.textContent="BookNest could not connect to Supabase. Refresh the page and try again.";
+    errorBox.style.display="block";
+    return;
+  }
+
+  const {data:{user},error:userError}=await sb.auth.getUser();
+
+  if(userError || !user){
+    errorBox.textContent="Please create a BookNest account or log in before submitting your book.";
+    errorBox.style.display="block";
+    return;
+  }
+
+  const title=document.getElementById("submitTitle").value.trim();
+  const author=document.getElementById("submitAuthor").value.trim();
+  const description=document.getElementById("submitDescription").value.trim();
+  const file=document.getElementById("submitBookFile").files[0];
+
+  if(!file){
+    errorBox.textContent="Please choose your Word document.";
+    errorBox.style.display="block";
+    return;
+  }
+
+  const lowerName=file.name.toLowerCase();
+  const isDoc=lowerName.endsWith(".doc");
+  const isDocx=lowerName.endsWith(".docx");
+
+  if(!isDoc && !isDocx){
+    errorBox.textContent="Please choose a Word document ending in .doc or .docx.";
+    errorBox.style.display="block";
+    return;
+  }
+
+  if(file.size>MAX_BOOK_FILE_SIZE){
+    errorBox.textContent="That document is too large. The maximum file size is 20 MB.";
+    errorBox.style.display="block";
+    return;
+  }
+
+  const contentType=isDocx
+    ?"application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    :"application/msword";
+
+  submitButton.disabled=true;
+  submitButton.textContent="Uploading Word document...";
+
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const filePath=user.id+"/"+crypto.randomUUID()+"_"+safeName;
+
+  try{
+    const {error:uploadError}=await sb.storage.from(REQUEST_BUCKET).upload(filePath,file,{
+      contentType:contentType,
+      upsert:false
+    });
+
+    if(uploadError) throw uploadError;
+
+    const {error:insertError}=await sb.from("book_requests").insert({
+      book_title:title,
+      author_name:author,
+      requester_name:user.user_metadata?.full_name || user.email || "BookNest author",
+      request_reason:description,
+      user_id:user.id,
+      file_path:filePath,
+      file_name:file.name,
+      status:"pending"
+    });
+
+    if(insertError){
+      await sb.storage.from(REQUEST_BUCKET).remove([filePath]);
+      throw insertError;
+    }
+
+    this.reset();
+    successBox.textContent="Your Word document was uploaded successfully! Your book is now waiting in the BookNest Admin Inbox for review.";
+    successBox.style.display="block";
+
+  }catch(err){
+    errorBox.textContent="Could not submit your book: "+(err.message || "Unknown error");
+    errorBox.style.display="block";
+  }finally{
+    submitButton.disabled=false;
+    submitButton.textContent="Submit Book";
+  }
 });
 
 /* PROTECTED AREAS */
@@ -496,7 +599,7 @@ function continueToProtectedArea(destination){
   else if(destination==="admin") showAdminInbox();
 }
 
-/* BOOK REQUESTS */
+/* BOOK REQUESTS - PDF */
 async function showRequests(){
   if(!sb){
     alert("BookNest could not connect to Supabase. Check your internet connection and refresh the page.");
@@ -671,6 +774,11 @@ function addText(parent,tag,text,className){
   return el;
 }
 
+function isWordDocument(request){
+  const name=(request.file_name || "").toLowerCase();
+  return name.endsWith(".doc") || name.endsWith(".docx");
+}
+
 async function loadAdminRequests(){
   const list=document.getElementById("adminRequestList");
   list.textContent="Loading requests...";
@@ -689,25 +797,34 @@ async function loadAdminRequests(){
     return;
   }
   data.forEach(request=>{
+    const wordFile=isWordDocument(request);
     const card=document.createElement("div");
     card.className="request-card";
     addText(card,"h3",request.book_title);
     addText(card,"p","Author: "+(request.author_name || "Not provided"));
     addText(card,"p","Requested by: "+(request.requester_name || "BookNest user"));
-    addText(card,"p","Reason: "+(request.request_reason || "No reason provided"));
-    addText(card,"p","File: "+(request.file_name || "PDF upload"));
+    addText(card,"p","Description / reason: "+(request.request_reason || "No description provided"));
+    addText(card,"p","File: "+(request.file_name || "Uploaded book"));
     addText(card,"span","Status: "+(request.status || "pending"),"status-pill");
+
+    if(wordFile){
+      addText(card,"p","Word document submission. Download it to review the book.");
+    }
+
     const actions=document.createElement("div");
     actions.className="request-actions";
+
     const download=document.createElement("button");
-    download.textContent="Download / Review PDF";
+    download.textContent=wordFile?"Download Word Document":"Download / Review PDF";
     download.addEventListener("click",()=>downloadRequestFile(request));
     actions.appendChild(download);
+
     if(request.status!=="approved" && request.status!=="rejected"){
       const approve=document.createElement("button");
-      approve.textContent="Approve & Publish";
+      approve.textContent=wordFile?"Approve Submission":"Approve & Publish";
       approve.addEventListener("click",()=>approveRequest(request));
       actions.appendChild(approve);
+
       const reject=document.createElement("button");
       reject.textContent="Reject";
       reject.style.background="#8b2635";
@@ -724,7 +841,7 @@ async function downloadRequestFile(request){
   const {data,error}=await sb.storage.from(REQUEST_BUCKET).createSignedUrl(request.file_path,300);
   if(error){
     if(tab) tab.close();
-    alert("Could not open the uploaded PDF: "+error.message);
+    alert("Could not open the uploaded file: "+error.message);
     return;
   }
   if(tab) tab.location=data.signedUrl;
@@ -733,7 +850,25 @@ async function downloadRequestFile(request){
 
 async function approveRequest(request){
   if(!isAdmin()) return;
+
+  if(isWordDocument(request)){
+    if(!confirm("Approve the Word document submission '"+request.book_title+"'? It will be marked approved in the Admin Inbox.")) return;
+
+    const {error}=await sb.from("book_requests")
+      .update({status:"approved"}).eq("id",request.id);
+
+    if(error){
+      alert("Could not approve this submission: "+error.message);
+      return;
+    }
+
+    alert("Word document submission approved!");
+    loadAdminRequests();
+    return;
+  }
+
   if(!confirm("Approve and publish '"+request.book_title+"' so BookNest visitors can read it?")) return;
+
   const {data:downloadData,error:downloadError}=await sb.storage.from(REQUEST_BUCKET).download(request.file_path);
   if(downloadError){
     alert("Could not retrieve the uploaded PDF: "+downloadError.message);
