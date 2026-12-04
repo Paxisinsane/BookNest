@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,57 +7,348 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#101827,#27405f);color:white}
-header{text-align:center;padding:30px 20px;background:rgba(0,0,0,.3)}
-header h1{margin:0 0 8px;font-size:38px}
-header p{margin:0;color:#d7e5f5;font-size:17px}
-.nav{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-main{max-width:1050px;margin:auto;padding:30px 18px}
-.author-group{background:rgba(255,255,255,.08);border-radius:18px;padding:20px;margin-bottom:24px}
-.author-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}
-.author-heading h2{margin:0}
-.author-heading span{background:rgba(255,255,255,.14);padding:7px 12px;border-radius:20px;color:#d7e5f5;font-size:14px}
-.author-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card,.reader,.form-section,.account-box{background:white;color:#172033;border-radius:16px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.card h3{margin-top:0}
-.author{color:#596579;margin-bottom:18px}
-button{border:0;border-radius:10px;padding:11px 16px;background:#27405f;color:white;cursor:pointer;font-size:15px}
-button:hover{opacity:.9}
-button:disabled{opacity:.6;cursor:not-allowed}
-.reader,.form-section{display:none}
-.account-section{display:none;max-width:600px;margin:auto}
-.back{margin-bottom:20px}
-.story{white-space:pre-wrap;line-height:1.75;font-size:17px}
-.note{margin-top:25px;padding:16px;border-left:4px solid #27405f;background:#eef3f8;color:#344054;border-radius:6px}
-label{display:block;margin-top:12px}
-input,textarea{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ccd3dc;border-radius:8px;font:inherit}
-input:focus,textarea:focus{outline:2px solid #27405f}
-.required{color:#b42318}
-.error{display:none;margin-top:15px;padding:12px;background:#fdecec;color:#9b1c1c;border-radius:8px}
-.success{display:none;margin-top:20px;padding:16px;border-radius:10px;background:#e8f5e9;color:#205522}
-.small{color:#596579;font-size:14px}
-.account-links{margin-top:18px}
-.account-links button{background:none;color:#27405f;padding:0}
-#loginBox,#loggedInBox{display:none}
-footer{text-align:center;padding:25px;color:#c8d4e2}
-#booknestIntro{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#101c33,#27405f);display:flex;align-items:center;justify-content:center;overflow:hidden;animation:introFadeOut .8s ease 4.9s forwards}
-.intro-title{position:absolute;top:18%;width:100%;text-align:center;color:white;font-size:clamp(34px,6vw,70px);font-weight:800;letter-spacing:2px;opacity:0;animation:titleAppear .8s ease .2s forwards}
-.nest{position:absolute;left:50%;bottom:17%;width:190px;height:90px;transform:translateX(-50%);background:linear-gradient(180deg,#a96f38 0%,#8b5a2b 55%,#65401f 100%);border-radius:50% 50% 45% 45%;box-shadow:inset 0 -12px 0 rgba(70,35,10,.3),0 12px 25px rgba(0,0,0,.3);z-index:5}
-.nest:before{content:"";position:absolute;left:18px;right:18px;top:-12px;height:42px;border-radius:50%;background:#5f3b1d;box-shadow:inset 0 5px 0 rgba(255,255,255,.12);z-index:6}
-.intro-book{position:absolute;width:92px;height:62px;box-sizing:border-box;border:2px solid rgba(255,255,255,.72);border-left:9px solid var(--book-spine,#9a3d32);border-radius:4px 6px 6px 4px;background:linear-gradient(135deg,var(--book-cover,#e7b85b),#241b18);color:#fff8e8;text-shadow:0 1px 2px rgba(0,0,0,.55);font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),0 8px 16px rgba(0,0,0,.3);font-size:13px;z-index:2;transform-style:preserve-3d}
-.intro-book:after{content:"";position:absolute;right:-7px;top:4px;width:6px;height:calc(100% - 8px);border-radius:0 3px 3px 0;background:repeating-linear-gradient(180deg,#fff9e9 0 2px,#d8c9a9 2px 3px);box-shadow:1px 1px 2px rgba(0,0,0,.35)}
-.book1{--book-cover:#b84d43;--book-spine:#71302c;left:8%;top:15%;animation:fly1 2.8s cubic-bezier(.2,.8,.2,1) .7s forwards}
-.book2{--book-cover:#315e91;--book-spine:#1d3c61;left:75%;top:12%;animation:fly2 2.8s cubic-bezier(.2,.8,.2,1) .9s forwards}
-.book3{--book-cover:#b58a32;--book-spine:#75551d;left:42%;top:3%;animation:fly3 2.7s cubic-bezier(.2,.8,.2,1) 1.1s forwards}
-.book4{--book-cover:#477653;--book-spine:#294b34;left:2%;top:55%;animation:fly4 2.7s cubic-bezier(.2,.8,.2,1) 1.3s forwards}
-.book5{--book-cover:#79549a;--book-spine:#4d3265;left:84%;top:52%;animation:fly5 2.7s cubic-bezier(.2,.8,.2,1) 1.5s forwards}
-@keyframes fly1{0%{left:8%;top:15%;transform:rotate(-18deg) scale(1)}20%{transform:rotate(18deg) scale(1.05)}40%{transform:rotate(-18deg) scale(.95)}60%{transform:rotate(18deg) scale(1.05)}80%{transform:rotate(-10deg) scale(.9)}100%{left:calc(50% - 49px);top:calc(83% - 112px);transform:rotate(5deg) scale(.75)}}
-@keyframes fly2{0%{left:75%;top:12%;transform:rotate(18deg) scale(1)}20%{transform:rotate(-18deg) scale(1.05)}40%{transform:rotate(18deg) scale(.95)}60%{transform:rotate(-18deg) scale(1.05)}80%{transform:rotate(10deg) scale(.9)}100%{left:calc(50% - 18px);top:calc(83% - 111px);transform:rotate(-5deg) scale(.75)}}
-@keyframes fly3{0%{left:42%;top:3%;transform:rotate(-10deg) scale(1)}20%{transform:rotate(15deg) scale(1.05)}40%{transform:rotate(-15deg) scale(.95)}60%{transform:rotate(15deg) scale(1.05)}80%{transform:rotate(-8deg) scale(.9)}100%{left:calc(50% - 34px);top:calc(83% - 120px);transform:rotate(3deg) scale(.75)}}
-@keyframes fly4{0%{left:2%;top:55%;transform:rotate(20deg) scale(1)}20%{transform:rotate(-20deg) scale(1.05)}40%{transform:rotate(20deg) scale(.95)}60%{transform:rotate(-20deg) scale(1.05)}80%{transform:rotate(12deg) scale(.9)}100%{left:calc(50% - 57px);top:calc(83% - 108px);transform:rotate(-5deg) scale(.75)}}
-@keyframes fly5{0%{left:84%;top:52%;transform:rotate(-20deg) scale(1)}20%{transform:rotate(20deg) scale(1.05)}40%{transform:rotate(-20deg) scale(.95)}60%{transform:rotate(20deg) scale(1.05)}80%{transform:rotate(-12deg) scale(.9)}100%{left:calc(50% - 4px);top:calc(83% - 114px);transform:rotate(5deg) scale(.75)}}
-@keyframes titleAppear{to{opacity:1;transform:translateY(0)}}
-@keyframes introFadeOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#101827,#27405f);
+  color:white;
+}
+
+header{
+  text-align:center;
+  padding:30px 20px;
+  background:rgba(0,0,0,.3);
+}
+
+header h1{
+  margin:0 0 8px;
+  font-size:38px;
+}
+
+header p{
+  margin:0;
+  color:#d7e5f5;
+  font-size:17px;
+}
+
+.nav{
+  margin-top:20px;
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+main{
+  max-width:1050px;
+  margin:auto;
+  padding:30px 18px;
+}
+
+.author-group{
+  background:rgba(255,255,255,.08);
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:24px;
+}
+
+.author-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:18px;
+}
+
+.author-heading h2{
+  margin:0;
+}
+
+.author-heading span{
+  background:rgba(255,255,255,.14);
+  padding:7px 12px;
+  border-radius:20px;
+  color:#d7e5f5;
+  font-size:14px;
+}
+
+.author-books{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+
+.card,.reader,.form-section,.account-box{
+  background:white;
+  color:#172033;
+  border-radius:16px;
+  padding:24px;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.card h3{
+  margin-top:0;
+}
+
+.author{
+  color:#596579;
+  margin-bottom:18px;
+}
+
+button{
+  border:0;
+  border-radius:10px;
+  padding:11px 16px;
+  background:#27405f;
+  color:white;
+  cursor:pointer;
+  font-size:15px;
+}
+
+button:hover{
+  opacity:.9;
+}
+
+.reader{
+  display:none;
+}
+
+.form-section{
+  display:none;
+}
+
+.account-section{
+  display:none;
+  max-width:600px;
+  margin:auto;
+}
+
+.back{
+  margin-bottom:20px;
+}
+
+.story{
+  white-space:pre-wrap;
+  line-height:1.75;
+  font-size:17px;
+}
+
+.note{
+  margin-top:25px;
+  padding:16px;
+  border-left:4px solid #27405f;
+  background:#eef3f8;
+  color:#344054;
+  border-radius:6px;
+}
+
+label{
+  display:block;
+  margin-top:12px;
+}
+
+input,textarea{
+  width:100%;
+  padding:12px;
+  margin:7px 0 15px;
+  border:1px solid #ccd3dc;
+  border-radius:8px;
+  font:inherit;
+}
+
+input:focus,textarea:focus{
+  outline:2px solid #27405f;
+}
+
+.required{
+  color:#b42318;
+}
+
+.error{
+  display:none;
+  margin-top:15px;
+  padding:12px;
+  background:#fdecec;
+  color:#9b1c1c;
+  border-radius:8px;
+}
+
+.success{
+  display:none;
+  margin-top:20px;
+  padding:16px;
+  border-radius:10px;
+  background:#e8f5e9;
+  color:#205522;
+}
+
+.small{
+  color:#596579;
+  font-size:14px;
+}
+
+.account-links{
+  margin-top:18px;
+}
+
+.account-links button{
+  background:none;
+  color:#27405f;
+  padding:0;
+}
+
+#loginBox{
+  display:none;
+}
+
+#loggedInBox{
+  display:none;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  color:#c8d4e2;
+}
+
+/* =========================
+   BOOKNEST OPENING ANIMATION
+========================= */
+#booknestIntro{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:linear-gradient(135deg,#101c33,#27405f);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  animation:introFadeOut .8s ease 4.9s forwards;
+}
+.intro-title{
+  position:absolute;
+  top:18%;
+  width:100%;
+  text-align:center;
+  color:white;
+  font-size:clamp(34px,6vw,70px);
+  font-weight:800;
+  letter-spacing:2px;
+  opacity:0;
+  animation:titleAppear .8s ease .2s forwards;
+}
+.nest{
+  position:absolute;
+  left:50%;
+  bottom:17%;
+  width:190px;
+  height:90px;
+  transform:translateX(-50%);
+  background:linear-gradient(180deg,#a96f38 0%,#8b5a2b 55%,#65401f 100%);
+  border-radius:50% 50% 45% 45%;
+  box-shadow:inset 0 -12px 0 rgba(70,35,10,.3),0 12px 25px rgba(0,0,0,.3);
+  z-index:5;
+}
+.nest:before{
+  content:"";
+  position:absolute;
+  left:18px;
+  right:18px;
+  top:-12px;
+  height:42px;
+  border-radius:50%;
+  background:#5f3b1d;
+  box-shadow:inset 0 5px 0 rgba(255,255,255,.12);
+  z-index:6;
+}
+/* Small hardcover books: colored covers, a spine, and visible page edges. */
+.intro-book{
+  position:absolute;
+  width:92px;
+  height:62px;
+  box-sizing:border-box;
+  border:2px solid rgba(255,255,255,.72);
+  border-left:9px solid var(--book-spine,#9a3d32);
+  border-radius:4px 6px 6px 4px;
+  background:linear-gradient(135deg,var(--book-cover,#e7b85b),#241b18);
+  color:#fff8e8;
+  text-shadow:0 1px 2px rgba(0,0,0,.55);
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),0 8px 16px rgba(0,0,0,.3);
+  font-size:13px;
+  z-index:2;
+  transform-style:preserve-3d;
+}
+.intro-book:after{
+  content:"";
+  position:absolute;
+  right:-7px;
+  top:4px;
+  width:6px;
+  height:calc(100% - 8px);
+  border-radius:0 3px 3px 0;
+  background:repeating-linear-gradient(180deg,#fff9e9 0 2px,#d8c9a9 2px 3px);
+  box-shadow:1px 1px 2px rgba(0,0,0,.35);
+}
+.book1{--book-cover:#b84d43;--book-spine:#71302c;left:8%;top:15%;animation:fly1 2.8s cubic-bezier(.2,.8,.2,1) .7s forwards;}
+.book2{--book-cover:#315e91;--book-spine:#1d3c61;left:75%;top:12%;animation:fly2 2.8s cubic-bezier(.2,.8,.2,1) .9s forwards;}
+.book3{--book-cover:#b58a32;--book-spine:#75551d;left:42%;top:3%;animation:fly3 2.7s cubic-bezier(.2,.8,.2,1) 1.1s forwards;}
+.book4{--book-cover:#477653;--book-spine:#294b34;left:2%;top:55%;animation:fly4 2.7s cubic-bezier(.2,.8,.2,1) 1.3s forwards;}
+.book5{--book-cover:#79549a;--book-spine:#4d3265;left:84%;top:52%;animation:fly5 2.7s cubic-bezier(.2,.8,.2,1) 1.5s forwards;}
+/* Each book stops at the nest's rim; the nest sits in front of its lower edge. */
+@keyframes fly1{
+  0%{left:8%;top:15%;transform:rotate(-18deg) scale(1);}
+  20%{transform:rotate(18deg) scale(1.05);}
+  40%{transform:rotate(-18deg) scale(.95);}
+  60%{transform:rotate(18deg) scale(1.05);}
+  80%{transform:rotate(-10deg) scale(.9);}
+  100%{left:calc(50% - 49px);top:calc(83% - 112px);transform:rotate(5deg) scale(.75);}
+}
+@keyframes fly2{
+  0%{left:75%;top:12%;transform:rotate(18deg) scale(1);}
+  20%{transform:rotate(-18deg) scale(1.05);}
+  40%{transform:rotate(18deg) scale(.95);}
+  60%{transform:rotate(-18deg) scale(1.05);}
+  80%{transform:rotate(10deg) scale(.9);}
+  100%{left:calc(50% - 18px);top:calc(83% - 111px);transform:rotate(-5deg) scale(.75);}
+}
+@keyframes fly3{
+  0%{left:42%;top:3%;transform:rotate(-10deg) scale(1);}
+  20%{transform:rotate(15deg) scale(1.05);}
+  40%{transform:rotate(-15deg) scale(.95);}
+  60%{transform:rotate(15deg) scale(1.05);}
+  80%{transform:rotate(-8deg) scale(.9);}
+  100%{left:calc(50% - 34px);top:calc(83% - 120px);transform:rotate(3deg) scale(.75);}
+}
+@keyframes fly4{
+  0%{left:2%;top:55%;transform:rotate(20deg) scale(1);}
+  20%{transform:rotate(-20deg) scale(1.05);}
+  40%{transform:rotate(20deg) scale(.95);}
+  60%{transform:rotate(-20deg) scale(1.05);}
+  80%{transform:rotate(12deg) scale(.9);}
+  100%{left:calc(50% - 57px);top:calc(83% - 108px);transform:rotate(-5deg) scale(.75);}
+}
+@keyframes fly5{
+  0%{left:84%;top:52%;transform:rotate(-20deg) scale(1);}
+  20%{transform:rotate(20deg) scale(1.05);}
+  40%{transform:rotate(-20deg) scale(.95);}
+  60%{transform:rotate(20deg) scale(1.05);}
+  80%{transform:rotate(-12deg) scale(.9);}
+  100%{left:calc(50% - 4px);top:calc(83% - 114px);transform:rotate(5deg) scale(.75);}
+}
+@keyframes titleAppear{
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes introFadeOut{
+  to{opacity:0;visibility:hidden;pointer-events:none;}
+}
+
+
+/* Book requests and shared library */
 #requests,#adminInbox{display:none;background:white;color:#172033;border-radius:16px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #requests{max-width:720px;margin:0 auto}
 #adminInbox{max-width:900px;margin:0 auto}
@@ -70,274 +360,1871 @@ footer{text-align:center;padding:25px;color:#c8d4e2}
 .status-pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8eef7;color:#27405f;font-size:13px}
 #bookPdfViewer{display:none;width:100%;height:75vh;border:1px solid #ccd3dc;border-radius:8px;background:#f3f4f6}
 #approvedBooksGroup{display:none}
-#requestFile,#submitBookFile{background:#f8fafc}
-</style>
+#requestFile{background:#f8fafc}
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;var fallback=document.createElement('script');fallback.src='https://unpkg.com/@supabase/supabase-js@2';document.head.appendChild(fallback);"></script>
+</style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;var fallback=document.createElement('script');fallback.src='https://unpkg.com/@supabase/supabase-js@2';document.head.appendChild(fallback);"></script>
 </head>
 
 <body>
 
+<!-- =========================
+     BOOKNEST OPENING
+========================= -->
 <div id="booknestIntro" aria-label="BookNest opening animation">
-<div class="intro-title">📚 BookNest</div>
-<div class="intro-book book1">BOOK</div>
-<div class="intro-book book2">BOOK</div>
-<div class="intro-book book3">BOOK</div>
-<div class="intro-book book4">BOOK</div>
-<div class="intro-book book5">BOOK</div>
-<div class="nest"></div>
+  <div class="intro-title">📚 BookNest</div>
+  <div class="intro-book book1">BOOK</div>
+  <div class="intro-book book2">BOOK</div>
+  <div class="intro-book book3">BOOK</div>
+  <div class="intro-book book4">BOOK</div>
+  <div class="intro-book book5">BOOK</div>
+  <div class="nest"></div>
 </div>
 
+
+
 <header>
+
 <h1>📚 BookNest</h1>
+
 <p>A place where readers can discover books and authors can submit their stories.</p>
+
 <div class="nav">
+
 <button onclick="showLibrary()">📚 Browse Books</button>
+
 <button onclick="showSubmit()">✍️ Submit Your Book</button>
-<button onclick="openProtectedArea('requests')">📨 Book Requests</button>
-<button id="adminButton" onclick="openProtectedArea('admin')" style="background:#8b2635;">🔐 Admin Inbox</button>
-<button id="accountButton" onclick="showAccount()">👤 Create Account / Log In</button>
-<button id="logoutButton" onclick="logout()" style="display:none;background:#8b2635;">Log Out</button>
+
+      <button onclick="openProtectedArea('requests')">📨 Book Requests</button>
+      <button id="adminButton" onclick="openProtectedArea('admin')" style="background:#8b2635;">🔐 Admin Inbox</button>
+
+<button id="accountButton" onclick="showAccount()">
+👤 Create Account / Log In
+</button>
+
+<button id="logoutButton"
+onclick="logout()"
+style="display:none;background:#8b2635;">
+Log Out
+</button>
+
 </div>
+
 </header>
+
 
 <main>
 
+<!-- ================= BOOK LIBRARY ================= -->
+
 <section id="library">
 
+<!-- SAM MILNE -->
+
 <div class="author-group">
-<div class="author-heading"><h2>📚 Sam Milne</h2><span>2 books</span></div>
+
+<div class="author-heading">
+
+<h2>📚 Sam Milne</h2>
+
+<span>2 books</span>
+
+</div>
+
 <div class="author-books">
+
 <div class="card">
+
 <h3>The Dusk Buster Adventures</h3>
-<div class="author">By Sam Milne</div>
-<button onclick="openBook('dusk')">Read Book</button>
+
+<div class="author">
+By Sam Milne
 </div>
+
+<button onclick="openBook('dusk')">
+Read Book
+</button>
+
+</div>
+
 <div class="card">
+
 <h3>Action City</h3>
-<div class="author">By Paxman and Sam</div>
-<button onclick="openBook('action')">Read Book</button>
-</div>
-</div>
+
+<div class="author">
+By Paxman Gadd &amp; Sam Milne
 </div>
 
-<div class="author-group">
-<div class="author-heading"><h2>📚 Community Books</h2><span>Approved books</span></div>
-<div id="approvedBooksGroup">
-<div id="approvedBooksList" class="author-books"></div>
-</div>
-<p id="noCommunityBooks" class="small">Approved community books will appear here.</p>
+<button onclick="openBook('actioncity')">
+Read Book
+</button>
+
 </div>
 
+</div>
+
+</div>
+
+
+<!-- PAXMAN GADD -->
+
 <div class="author-group">
-<div class="author-heading"><h2>📚 BookNest Library</h2><span>More stories</span></div>
+
+<div class="author-heading">
+
+<h2>📚 Paxman Gadd</h2>
+
+<span>1 book</span>
+
+</div>
+
 <div class="author-books">
+
 <div class="card">
+
+<h3>Action City</h3>
+
+<div class="author">
+By Paxman Gadd &amp; Sam Milne
+</div>
+
+<button onclick="openBook('actioncity')">
+Read Book
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+<!-- CHATGPT BOOKS -->
+
+<div class="author-group">
+
+<div class="author-heading">
+
+<h2>🤖 ChatGPT</h2>
+
+<span>2 books</span>
+
+</div>
+
+<div class="author-books">
+
+
+<div class="card">
+
 <h3>The Mystery of Blackwood Island</h3>
-<div class="author">A BookNest story</div>
-<button onclick="openBook('blackwood')">Read Book</button>
+
+<div class="author">
+By ChatGPT
 </div>
+
+<button onclick="openBook('blackwood')">
+Read Book
+</button>
+
+</div>
+
+
 <div class="card">
+
 <h3>The Clockwork Lighthouse</h3>
-<div class="author">A BookNest story</div>
-<button onclick="openBook('lighthouse')">Read Book</button>
+
+<div class="author">
+By ChatGPT
 </div>
+
+<button onclick="openBook('lighthouse')">
+Read Book
+</button>
+
 </div>
+
+
+</div>
+
+</div>
+
+<div class="author-group" id="approvedBooksGroup">
+  <div class="author-heading">
+    <h2>🌟 Community Books</h2>
+    <span>Approved requests</span>
+  </div>
+  <div class="author-books" id="approvedBooksList"></div>
 </div>
 
 </section>
 
-<section id="reader" class="reader">
-<button class="back" onclick="showLibrary()">← Back to Library</button>
-<h2 id="bookTitle"></h2>
-<div id="bookAuthor" class="author"></div>
-<div id="bookStory" class="story"></div>
+
+<!-- ================= READER ================= -->
+
+<section class="reader" id="reader">
+
+<button class="back" onclick="showLibrary()">
+← Back to Books
+</button>
+
+<h2 id="readerTitle"></h2>
+
+<p>
+<strong id="readerAuthor"></strong>
+</p>
+
+<div class="story" id="story"></div>
+
+<iframe id="bookPdfViewer" title="Book PDF reader"></iframe>
+
+<div class="note">
+Thanks for reading on BookNest! 📚
+</div>
+
 </section>
 
-<section id="submitSection" class="form-section">
-<button class="back" onclick="showLibrary()">← Back to Library</button>
+
+<!-- ================= SUBMIT ================= -->
+
+<section class="form-section" id="submit">
+
+<button class="back" onclick="showLibrary()">
+← Back to Books
+</button>
+
 <h2>✍️ Submit Your Book</h2>
-<p>Share your book with BookNest!</p>
-<form id="submitForm">
-<label for="submitTitle">Book title</label>
-<input id="submitTitle" required maxlength="120">
-<label for="submitAuthor">Author name</label>
-<input id="submitAuthor" required maxlength="120">
-<label for="submitDescription">Description</label>
-<textarea id="submitDescription" rows="4" required maxlength="1000"></textarea>
 
-<label for="submitBookFile">Choose Your Book File <span class="required">*</span></label>
-<input id="submitBookFile" type="file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
-<p class="small">Microsoft Word documents only (.doc or .docx). Maximum file size: 20 MB.</p>
+<p>
+Have a book or story you'd like to submit to BookNest?
+Fill out every field below.
+</p>
 
-<button id="submitBookButton" type="submit">Submit Book</button>
+
+<form
+action="https://formspree.io/f/myezjagy"
+method="POST"
+enctype="multipart/form-data"
+id="submitBookForm"
+>
+
+<label>
+<strong>Book Title</strong>
+<span class="required">*</span>
+</label>
+
+<input
+name="bookTitle"
+required
+placeholder="Enter your book title"
+>
+
+
+<label>
+<strong>Author Name</strong>
+<span class="required">*</span>
+</label>
+
+<input
+name="bookAuthor"
+required
+placeholder="Enter the author's name"
+>
+
+
+<label>
+<strong>Your Email</strong>
+<span class="required">*</span>
+</label>
+
+<input
+name="email"
+type="email"
+required
+placeholder="you@example.com"
+>
+
+
+<label>
+<strong>Short Description</strong>
+<span class="required">*</span>
+</label>
+
+<textarea
+name="description"
+rows="4"
+required
+placeholder="Tell us what your book is about"
+></textarea>
+
+
+<label>
+<strong>Book / Story</strong>
+<span class="required">*</span>
+</label>
+
+<textarea
+name="story"
+rows="16"
+placeholder="Paste your book or story here (or upload a PDF below)"
+></textarea>
+
+<label>
+<strong>Upload Your Book (PDF)</strong>
+</label>
+<input
+id="submitBookFile"
+name="attachment"
+type="file"
+accept=".pdf,application/pdf"
+>
+<p class="small">Choose a PDF of your book. Maximum file size: 20 MB. You can upload a PDF or paste your story above.</p>
+
+
+<button type="submit">
+Submit Book
+</button>
+
 </form>
-<div id="submitError" class="error"></div>
-<div id="submitSuccess" class="success">Thanks! Your book submission has been sent to the BookNest Admin Inbox for review.</div>
-<p class="small">You must be logged in to submit a book. Submissions are reviewed by the BookNest team.</p>
+
+<div class="note">
+All fields marked with <strong>*</strong> are required.
+</div>
+
 </section>
 
-<section id="accountSection" class="account-section">
-<button class="back" onclick="showLibrary()">← Back to Library</button>
+
+<!-- ================= ACCOUNT ================= -->
+
+<section class="account-section" id="account">
+
 <div class="account-box">
-<h2>👤 BookNest Account</h2>
-<div id="signupBox">
-<h3>Create Account</h3>
+
+<button class="back" onclick="showLibrary()">
+← Back to Books
+</button>
+
+
+<!-- CREATE ACCOUNT -->
+
+<div id="createBox">
+
+<h2>👤 Create a BookNest Account</h2>
+
+<p>
+Create an account so you can log back into BookNest later.
+</p>
+
+
 <form id="signupForm">
-<label for="signupName">Your name</label>
-<input id="signupName" required>
-<label for="signupEmail">Email</label>
-<input id="signupEmail" type="email" required>
-<label for="signupPassword">Password</label>
-<input id="signupPassword" type="password" minlength="6" required>
-<button type="submit">Create Account</button>
+
+<label>
+<strong>Your Name</strong>
+</label>
+
+<input
+id="signupName"
+type="text"
+placeholder="Enter your name"
+>
+
+
+<label>
+<strong>Email</strong>
+<span class="required">*</span>
+</label>
+
+<input
+id="signupEmail"
+type="email"
+required
+placeholder="you@example.com"
+>
+
+
+<label>
+<strong>Password</strong>
+<span class="required">*</span>
+</label>
+
+<input
+id="signupPassword"
+type="password"
+required
+minlength="6"
+placeholder="Create a password"
+>
+
+
+<button type="submit">
+Create Account
+</button>
+
 </form>
-<p class="small">Already have an account? <button type="button" onclick="showLogin()">Log in</button></p>
+
+
+<div class="error" id="signupError"></div>
+
+<p class="account-links">
+
+Already have an account?
+
+<button onclick="showLogin()">
+Log In
+</button>
+
+</p>
+
 </div>
+
+
+<!-- LOGIN -->
+
 <div id="loginBox">
-<h3>Log In</h3>
+
+<h2>🔐 Log In</h2>
+
+<p>
+Log in to your BookNest account.
+</p>
+
+
 <form id="loginForm">
-<label for="loginEmail">Email</label>
-<input id="loginEmail" type="email" required>
-<label for="loginPassword">Password</label>
-<input id="loginPassword" type="password" required>
-<button type="submit">Log In</button>
+
+<label>
+<strong>Email</strong>
+</label>
+
+<input
+id="loginEmail"
+type="email"
+required
+placeholder="you@example.com"
+>
+
+
+<label>
+<strong>Password</strong>
+</label>
+
+<input
+id="loginPassword"
+type="password"
+required
+placeholder="Your password"
+>
+
+
+<button type="submit">
+Log In
+</button>
+
 </form>
-<p class="small">Need an account? <button type="button" onclick="showSignup()">Create one</button></p>
+
+
+<div class="error" id="loginError"></div>
+
+
+<p class="account-links">
+
+Don't have an account?
+
+<button onclick="showCreate()">
+Create one
+</button>
+
+</p>
+
 </div>
+
+
+<!-- LOGGED IN -->
+
 <div id="loggedInBox">
-<h3>You are logged in!</h3>
-<p id="accountEmail"></p>
-<button onclick="logout()">Log Out</button>
+
+<h2>📚 Welcome to BookNest!</h2>
+
+<p id="welcomeMessage"></p>
+
+<div class="success" style="display:block;">
+
+<strong>You are logged in.</strong>
+
+<p>
+Your BookNest account is active on this browser.
+</p>
+
 </div>
-<div id="accountError" class="error"></div>
-<div id="accountSuccess" class="success"></div>
+
 </div>
+
+</div>
+
+
 </section>
 
-<section id="accessGate" class="form-section">
-<button class="back" onclick="showLibrary()">← Back to Library</button>
-<div class="account-box">
-<h2>🔐 Protected BookNest Area</h2>
-<p>Enter the BookNest access code to continue.</p>
-<form id="accessCodeForm">
-<label for="accessCodeInput">Access code</label>
-<input id="accessCodeInput" type="password" required>
-<button type="submit">Unlock</button>
-</form>
-<div id="accessCodeError" class="error"></div>
-</div>
+
+<section id="accessGate" class="form-section" style="max-width:600px;margin:0 auto;">
+  <button class="back" onclick="showLibrary()">← Back to Books</button>
+  <h2>🔐 BookNest Protected Area</h2>
+  <p>Enter the BookNest access code to continue.</p>
+  <form id="accessCodeForm">
+    <label for="accessCodeInput"><strong>Access code</strong></label>
+    <input id="accessCodeInput" type="password" autocomplete="off" required placeholder="Enter access code">
+    <button type="submit">Unlock</button>
+  </form>
+  <div class="error" id="accessCodeError"></div>
 </section>
 
+<!-- ================= BOOK REQUESTS ================= -->
 <section id="requests">
-<button class="back" onclick="showLibrary()">← Back to Library</button>
-<h2>📨 Book Requests</h2>
-<p>Upload a PDF book for the BookNest team to review.</p>
-<p id="requestLoginNotice" class="small"></p>
-<form id="requestForm">
-<label for="requestTitle">Book title <span class="required">*</span></label>
-<input id="requestTitle" required maxlength="120">
-<label for="requestAuthor">Author name</label>
-<input id="requestAuthor" maxlength="120">
-<label for="requestReason">Why should this book be added?</label>
-<textarea id="requestReason" rows="3" maxlength="1000"></textarea>
-<label for="requestFile">Book PDF <span class="required">*</span></label>
-<input id="requestFile" type="file" accept="application/pdf,.pdf" required>
-<p class="small">PDF only. Maximum file size: 20 MB.</p>
-<button id="requestSubmitButton" type="submit">Upload Book & Send Request</button>
-</form>
-<div id="requestError" class="error"></div>
-<div id="requestSuccess" class="success"></div>
+  <button class="back" onclick="showLibrary()">← Back to Books</button>
+  <h2>📨 Request a Book</h2>
+  <p>Log in to submit a book for the BookNest admin to review. You can type or paste your book, or upload a Word document.</p>
+  <div class="note" id="requestLoginNotice" style="display:none"></div>
+  <form id="requestForm">
+    <label><strong>Book Title</strong> <span class="required">*</span></label>
+    <input id="requestTitle" required maxlength="160" placeholder="Enter the book title">
+    <label><strong>Author</strong></label>
+    <input id="requestAuthor" maxlength="120" placeholder="Enter the author's name">
+    <label><strong>Why should BookNest add it?</strong></label>
+    <textarea id="requestReason" rows="3" maxlength="1000" placeholder="Tell us a little about the book"></textarea>
+    <hr>
+    <h3>📖 Add Your Book</h3>
+    <p>Choose ONE of these options:</p>
+    <label><strong>Option 1: Type or paste your entire book</strong></label>
+    <textarea id="requestBookText" rows="12" placeholder="Type or paste your entire book here..."></textarea>
+    <p style="text-align:center;font-weight:bold;">— OR —</p>
+    <label><strong>Option 2: Upload a Word document</strong></label>
+    <input id="requestFile" type="file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+    <p class="small">Word documents only (.doc or .docx), up to 20 MB. Use either the text box or the upload—not both. Only you and the BookNest admin can access a pending request.</p>
+    <button id="requestSubmitButton" type="submit">Submit Book</button>
+  </form>
+  <div class="error" id="requestError"></div>
+  <div class="success" id="requestSuccess"></div>
 </section>
 
+<!-- ================= ADMIN INBOX ================= -->
 <section id="adminInbox">
-<button class="back" onclick="showLibrary()">← Back to Library</button>
-<h2>🔐 Admin Inbox</h2>
-<p>Review submitted books. Approving PDF requests publishes them to Community Books. Word submissions can be downloaded for review.</p>
-<button onclick="loadAdminRequests()">Refresh Requests</button>
-<div id="adminRequestList" style="margin-top:18px">Loading requests...</div>
-</section>
-
-<section id="communityPdfReader" class="reader">
-<button class="back" onclick="showLibrary()">← Back to Library</button>
-<h2 id="communityPdfTitle">Community Book</h2>
-<p id="communityPdfAuthor" class="author"></p>
-<iframe id="bookPdfViewer" title="Community book PDF"></iframe>
+  <button class="back" onclick="showLibrary()">← Back to Books</button>
+  <h2>🔐 BookNest Admin Inbox</h2>
+  <p>Review book submissions. You must be logged in with the BookNest admin account. PDF submissions can be published in Community Books; typed books and Word documents can be reviewed and approved here.</p>
+  <button onclick="loadAdminRequests()">↻ Refresh Requests</button>
+  <div id="adminRequestList"><p>Loading requests...</p></div>
 </section>
 
 </main>
 
-<footer>BookNest — A home for stories and readers.</footer>
+
+<footer>
+
+BookNest • Discover stories. Share stories.
+
+</footer>
+
 
 <script>
-/* SUPABASE CONFIGURATION */
-const SUPABASE_URL="https://coadhxvsrnrubdhvsumd.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_HZmool6OuhDyA2-ArzNjvw_uPbfnUDP";
-const ADMIN_EMAIL="paxisinsane@gmail.com";
-const BOOKNEST_ACCESS_CODE="Paxman Joseph Gadd";
-const REQUEST_BUCKET="book-request-files";
-const LIBRARY_BUCKET="book-library";
-const MAX_PDF_SIZE=20*1024*1024;
-const MAX_BOOK_FILE_SIZE=20*1024*1024;
 
-let sb=null;
-let currentUser=null;
-let protectedAreasUnlocked=false;
-let protectedDestination="";
+/* =========================
+   BOOK DATA
+========================= */
 
-if(window.supabase && window.supabase.createClient){
-  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-}
+const books = {
 
-/* BOOK CONTENT */
-const books={
-dusk:{
-title:"The Dusk Buster Adventures",
-author:"Sam Milne",
-story:`The Dusk Buster Adventures
+actioncity:{
 
-This book is part of the BookNest library.
-
-The full story will appear here when the author adds it.`
-},
-action:{
 title:"Action City",
-author:"Paxman and Sam",
-story:`Action City
 
-By Paxman and Sam
+author:"By Paxman Gadd & Sam Milne",
 
-Tim, Paxman, and Sam are the main characters.
+story:`Chapter One: Welcome to Action City
 
-Tim is known as Teleporting Tim because he can teleport.
+Action City was the busiest place in the entire toy world.
+It was filled with all kinds of action figures. There were Klikbots, superheroes, Star Wars figures, wrestlers, ordinary humans with no jobs, LEGO figures, robots, and many more.
 
-Their adventures take them through Action City, where the action figures and stuffed animals have their own worlds.
+In the middle of the city lived an action figure named Teleporting Tim. His real name was Tim, he had a special power. He could teleport anywhere he wanted in the blink of an eye.
 
-The story continues in the book!`
+His two best friends were Paxman and Sam.
+Paxman was always coming up with crazy ideas, and Sam was usually the one trying to keep him out of trouble. The three friends were almost always together.
+
+One afternoon, they were sitting on top of a LEGO building, watching some wrestlers practicing in the street.
+
+“Do you think I could beat that guy?” Sam asked, pointing at the biggest wrestler.
+
+Paxman looked at him.
+
+“Sam, that guy is three times your size!”
+
+“So?” Sam replied.
+
+“So you'd get squashed!”
+
+Tim laughed. “I could teleport behind him and distract him.”
+
+“That's cheating!” Sam shouted.
+
+“It's called strategy,” Tim replied.
+
+Suddenly, a loud voice came from behind them.
+
+“UGH! Not you three again!”
+
+The friends turned around.
+
+Standing behind them was Bob Jerkalot.
+
+Bob was an action figure with a terrible attitude. He hated Paxman, he hated Sam, and he definitely hated Tim.
+
+Actually, Bob hated almost everyone.
+He had no friends, and he didn't seem to care.
+
+“What do you want, Bob?” Sam asked.
+
+“I want you three to stop hanging around everywhere I go!” Bob snapped.
+
+“But you followed us up here,” Tim pointed out.
+
+Bob crossed his arms.
+
+“Whatever! You guys think you're so special just because Tim can teleport.”
+
+Paxman grinned.
+
+“Would you like to see me teleport?”
+“No!”
+
+Tim suddenly disappeared.
+POP!
+
+He reappeared behind Bob.
+
+“Boo!”
+
+Bob jumped.
+
+“AH! STOP DOING THAT!”
+
+Paxman and Sam burst out laughing.
+
+Bob's face turned red.
+
+“One day,” he growled, “I'm going to make you three regret laughing at me!”
+
+He stormed away, nearly knocking over a LEGO traffic cone.
+
+Tim watched him go.
+
+“What's his problem?”
+
+“Probably everything,” Sam replied.
+
+The three friends laughed.
+
+But none of them noticed the strange figure watching them from the top of a nearby building.
+
+The figure was holding something that glowed bright blue.
+
+And it was pointed directly at Action City.
+
+
+Chapter Two: The Blue Remote
+
+The strange figure stood on top of the building, holding the glowing blue remote control.
+
+Down below, Tim, Paxman, and Sam were still laughing about Bob Jerkalot.
+
+“Did you see his face?” Paxman chuckled.
+
+“Yeah!” Sam replied.
+
+Suddenly, the strange figure pointed the remote at the city.
+
+“Let's see what this does.”
+
+He pressed a button.
+
+A bright blue beam shot across the streets and struck a building.
+
+Nothing happened.
+
+The strange figure frowned.
+
+“Hmm. Maybe this button?”
+
+He pressed another button.
+
+This time, a giant blue screen appeared above Action City.
+
+On the screen was a picture of Batman.
+
+“BATMAN?” Paxman shouted.
+
+The entire city stopped and looked up.
+
+The screen began showing Batman's secret location.
+
+“Wait a minute,” Sam said. “Is that Batman's house?”
+
+Tim scratched his head.
+
+“Why is some random guy showing us Batman's house?”
+
+The strange figure pressed another button.
+
+Suddenly, Batman's secret identity appeared on the screen.
+
+Everyone in Action City gasped.
+
+“BATMAN LIVES HERE?” a Klikbot shouted.
+
+Batman stepped out of his house and looked up at the screen.
+
+“Oh, no.”
+
+People began crowding around him.
+
+“Are you really Batman?”
+“Why didn't you tell us?”
+“Can you show us your gadgets?”
+
+Batman became so embarrassed that he packed his things and left Action City.
+
+Paxman stared at the strange figure.
+
+“Who IS that guy?”
+
+“I don't know,” Sam replied. “But that remote control is dangerous.”
+
+Tim looked at the blue device.
+
+“We need to find out what it does before he presses another button.”
+
+The three friends began searching for the strange figure.
+
+Meanwhile, the figure disappeared into the shadows.
+
+He smiled and pressed another button.
+
+Far away, in a land filled with stuffed animals, a giant alarm began ringing.
+
+The president of Stuffy Land opened his eyes.
+
+“Finally,” he said. “It's time.”
+
+Back in Action City, Paxman, Sam, and Tim were still searching.
+
+They had no idea that a stuffed animal army was preparing to invade.
+
+And they had no idea that the blue remote control was the key to everything.
+
+
+Chapter Three: The Invasion
+
+Batman was gone.
+The blue remote control had exposed his secret identity, and he had become so embarrassed that he left Action City.
+Without its only superhero, the city was defenseless.
+
+A couple of minutes later, a strange sight appeared in the middle of Action City.
+
+A giant stuffed animal suddenly appeared in the street. It was a teddy bear wearing a golden crown.
+
+The teddy bear looked around.
+
+“Is this Action City?” he asked.
+
+The president of Action City rushed over.
+
+“What are you doing here?”
+
+The teddy bear stood tall.
+
+“I am the president of Stuffy Land!”
+
+The president of Action City frowned.
+
+“I thought we had a deal! We stay on our land, and you stay at yours!”
+
+The stuffed animal president crossed his arms.
+
+“Well, if you won't let us come here to visit, this means war!”
+
+He raised his paw.
+
+“STUFFY ARMY! CHARGE!”
+
+Suddenly, thousands of stuffed animals poured into the streets.
+
+Teddy bears, rabbits, pandas, elephants, and other stuffed animals charged into Action City.
+
+“THEY'RE INVADING!” someone screamed.
+
+The Action City army gathered as quickly as possible.
+
+Klikbots, wrestlers, LEGO soldiers, Star Wars figures, ordinary action figures, and other fighters lined up to defend their homes.
+
+The president of Action City climbed onto a LEGO platform.
+
+“Action City army!” he shouted.
+
+Everyone turned toward him.
+
+“CHARGE!”
+
+The army rushed forward.
+
+The stuffed animals charged from the opposite direction.
+
+The two armies collided, and chaos spread throughout the city.
+
+Paxman and Sam ducked behind a barricade.
+
+“Where's Tim?” Sam shouted.
+
+“I don't know!” Paxman yelled back. “He was at his house when the invasion started!”
+
+The stuffed animals had attacked Tim's house first.
+
+Tim was trapped beneath some fallen furniture and badly hurt.
+
+“Come on,” he whispered. “I have to get out of here.”
+
+He gathered all the strength he had left.
+
+“Teleport!”
+
+ZAP!
+
+Tim disappeared from his house and reappeared outside.
+
+He collapsed onto the ground.
+
+“I made it,” he whispered.
+
+A local action figure spotted him.
+
+“THERE'S SOMEONE HURT OVER HERE!”
+
+Several locals rushed toward Tim.
+
+“We need to get him to the medical-supply house!” one of them shouted.
+
+They carefully lifted him and carried him through the streets.
+
+Within a minute, they reached a house packed with medical supplies.
+
+The locals carried Tim inside and began preparing to treat him.
+
+Meanwhile, Paxman and Sam were still searching for their friend.
+
+They had no idea that Tim had been found.
+
+And the battle for Action City was far from over.
+
+
+Chapter Four: The Bunker
+
+Months had passed since the invasion of Action City, but the war was still growing stronger.
+
+Tim was still recovering from his injuries. He could almost stand on his own, and he was getting stronger every day.
+
+One morning, one of the doctors walked into his room.
+
+“Tim, you're doing really well,” she said. “But we have other plans for you.”
+
+“What do you mean?” Tim asked.
+
+“You'll be staying with us until this war is over. We have a bunker full of food and supplies. If this house is ever invaded, that's where we'll go.”
+
+“A bunker?” Tim asked.
+
+“That's right. And it's much bigger than you might think!”
+
+Tim decided to check it out.
+
+He followed the doctor through a secret door and down a long staircase.
+
+When he reached the bottom, his mouth dropped open.
+
+“WHOA!”
+
+The bunker had five entire levels!
+
+There was a room for every patient, and every room had a king-sized bed, a computer, and plenty of space.
+
+“This place is incredible!” Tim exclaimed.
+
+But that wasn't even the best part.
+
+Every level had its own self-service buffet.
+
+There was pizza, burgers, sandwiches, fresh fruit, desserts, and all kinds of delicious food.
+
+Tim took a bite of a sandwich.
+
+“This is the best food I've ever tasted!”
+
+The doctor smiled.
+
+“I'm glad you like it.”
+
+Tim looked around at the comfortable rooms.
+
+Then he suddenly stopped smiling.
+
+“My friends,” he said quietly.
+
+“What about them?” the doctor asked.
+
+“They're probably looking for me. I can't stay in a luxury room while they're out there in pain, searching for me. They might even be sleeping on the streets!”
+
+The doctor placed a hand on his shoulder.
+
+“It's okay, Tim. If your friends need help, they can stay here too.”
+
+“Really?”
+
+“Of course. I'll find them.”
+
+Tim smiled with relief.
+
+“Thank you!”
+
+He was still a little worried about Paxman and Sam, but at least he knew they would have somewhere safe to stay.
+
+That night, Tim climbed into his king-sized bed and tried to fall asleep.
+
+Eventually, he drifted off.
+
+
+Chapter Five: The Dream
+
+Tim suddenly found himself standing on top of a massive mountain.
+
+Snow covered the peaks around him, and a freezing wind blew against his face.
+
+“Where am I?” Tim whispered.
+
+He looked around.
+
+There was no sign of Action City. No doctors. No bunker. No hospital.
+
+Just mountains stretching as far as he could see.
+
+Then he heard a familiar voice.
+
+“TIM!”
+
+Tim spun around.
+
+“PAXMAN? SAM?”
+
+Far away, on the other side of a deep valley, stood his two best friends.
+
+“TIM! HELP US!” Sam shouted.
+
+Tim tried to run toward them, but the ground beneath his feet suddenly disappeared.
+
+He fell through the air.
+
+“AAAAHHHH!”
+
+Just before he hit the ground, everything went completely still.
+
+Tim was floating in midair.
+
+Then, slowly, he rose back onto the mountain.
+
+“What just happened?” he whispered.
+
+A loud laugh echoed through the clouds.
+
+“HAHAHAHAHA!”
+
+Tim looked up.
+
+A figure was flying toward him.
+
+It was Superman!
+
+But something was wrong.
+
+Superman wasn't wearing his usual friendly expression. He was holding the glowing blue remote control.
+
+Tim took a step backward.
+
+“Superman? What are you doing with that?”
+
+Superman smiled.
+
+“Hello, Tim. I've been waiting for you.”
+
+“Where are Paxman and Sam?”
+
+Superman pointed toward the other side of the mountain.
+
+Tim looked over.
+
+Paxman and Sam were standing on a narrow ledge.
+
+“TIM!” Paxman yelled. “GET US OUT OF HERE!”
+
+Tim turned back toward Superman.
+
+“Let them go!”
+
+Superman held up the remote.
+
+“I'm afraid I can't do that.”
+
+He pressed a button.
+
+Paxman and Sam suddenly began moving toward the edge of the mountain, even though they were trying to stop themselves.
+
+“WHAT'S HAPPENING?” Paxman screamed.
+
+Sam grabbed his friend's arm.
+
+“PAXMAN! HOLD ON!”
+
+But the remote kept pulling them forward.
+
+“STOP!” Tim shouted.
+
+He tried to teleport to them.
+
+“TELEPORT!”
+
+ZAP!
+
+Tim disappeared.
+
+But instead of appearing beside his friends, he reappeared on the opposite side of the mountain.
+
+“What?” Tim gasped.
+
+Superman laughed.
+
+“The remote can interfere with your teleportation!”
+
+Tim clenched his fists.
+
+“Let them go!”
+
+Superman pressed another button.
+
+Paxman and Sam began sliding down the mountain.
+
+“TIM!” Sam cried.
+
+“HELP!”
+
+Tim ran as fast as he could.
+
+He jumped over rocks, scrambled across the snow, and tried desperately to reach them.
+
+But every time he got close, the remote sent him somewhere else.
+
+“STOP MOVING ME!” Tim yelled.
+
+Superman simply smiled.
+
+“You can't save them, Tim.”
+
+Paxman and Sam reached the edge of a steep slope.
+
+Tim could see the grassy hillside below.
+
+“PAXMAN! SAM! HEAD TOWARD THE GRASS!” he shouted.
+
+They tried to steer themselves toward the grassy slope.
+
+“WE'RE TRYING!” Sam yelled.
+
+Superman pressed the button again.
+
+The two friends tumbled down the mountainside.
+
+“NOOOOO!” Tim screamed.
+
+He tried to teleport to them one more time.
+
+ZAP!
+
+This time, he appeared beside Superman.
+
+Tim grabbed the remote.
+
+“GIVE ME THAT!”
+
+Superman pulled it away.
+
+“You're too late!”
+
+Tim looked down the mountain.
+
+Paxman and Sam were disappearing into the distance.
+
+“PAXMAN! SAM!”
+
+Then the sky turned black.
+
+The mountain began to shake.
+
+Superman and the remote vanished.
+
+Tim was left standing alone.
+
+“Guys?” he whispered.
+
+He heard a faint voice.
+
+“Tim...”
+
+He turned around.
+
+Paxman and Sam were standing behind him, covered in bandages.
+
+“Tim,” Sam said sadly, “you couldn't save us.”
+
+Tim shook his head.
+
+“No... no, this can't be happening!”
+
+The mountain began crumbling beneath his feet.
+
+“PAXMAN! SAM!”
+
+Tim reached for them.
+
+But they vanished into a cloud of blue light.
+
+Tim screamed.
+
+“NOOOOOOO!”
+
+Suddenly, he woke up.
+
+“AHHHHH!”
+
+He sat upright in his bed, breathing heavily.
+
+His heart was pounding.
+
+Then he heard a familiar voice.
+
+“Tim?”
+
+He slowly opened his eyes.
+
+Paxman and Sam were sitting beside his bed.
+
+Both were covered in bandages.
+
+Tim stared at them.
+
+“Guys...?”
+
+“You guys!” Tim exclaimed. “You did that for me?”
+
+Sam nodded.
+
+“Yeah. We literally got controlled by a remote and fell off a mountain.”
+
+Tim's eyes widened.
+
+“WHAT?”
+
+“It's a long story,” Sam said.
+
+Paxman chuckled.
+
+“Luckily, we went down the grassy part of the mountain. Otherwise, we might not have survived.”
+
+Tim looked at their bandages.
+
+“But why were you even there?”
+
+Sam looked at him.
+
+“We were looking for you, Tim.”
+
+Tim's expression changed.
+
+“You were looking for me?”
+
+“Of course,” Paxman replied. “You're our friend.”
+
+Tim smiled, but then he remembered his dream.
+
+“Guys... I think I know who might be behind all of this.”
+
+“Who?” Sam asked.
+
+Tim looked toward the window.
+
+“Superman.”
+
+Paxman and Sam stared at him.
+
+“Superman?” Paxman repeated.
+
+Tim nodded.
+
+“And I think the blue remote is still out there.”
+
+
+Chapter Six: Superman
+
+The next day, something strange was happening high above Action City.
+
+Superman was flying through the sky with the glowing blue remote in his hand.
+
+Down below, an innocent kid was walking through the city.
+
+Superman pointed the remote at him.
+
+A blue light flashed.
+
+The kid suddenly stopped.
+
+His eyes looked blank.
+
+He was being controlled by the remote.
+
+Superman pointed toward a stuffed animal standing nearby.
+
+“Go!” Superman commanded.
+
+The kid slowly walked toward the stuffed animal.
+
+People nearby started noticing what was happening.
+
+“What's wrong with that kid?” someone asked.
+
+Tim looked up from the street.
+
+“Wait... that's the remote!”
+
+Superman flew higher into the sky.
+
+But suddenly, the remote slipped out of his hand.
+
+“NO!”
+
+The blue remote fell through the air.
+
+It hit the ground.
+
+CRACK!
+
+The remote broke into several pieces.
+
+A huge blue flash spread across Action City.
+
+Everyone who had been controlled by the remote suddenly snapped back to normal.
+
+The kid looked around.
+
+“Where am I?”
+
+The stuffed animal looked confused.
+
+“What just happened?”
+
+Paxman and Sam looked at each other.
+
+“The remote!” Paxman shouted.
+
+“It broke!” Sam yelled.
+
+All across the city, people realized what had happened.
+
+“We're free!”
+
+“We're not being controlled anymore!”
+
+The Action City army stopped fighting.
+
+The stuffed animal army stopped fighting too.
+
+Everyone began celebrating.
+
+The streets filled with cheering, music, food, and decorations.
+
+Someone even brought out a giant cake.
+
+“We're finally free!” the president of Action City shouted.
+
+The people of Action City threw a huge party.
+
+After everything they had been through, it was the biggest celebration the city had ever seen.
+
+The stuffed animals also decided to end the war.
+
+The president of Stuffy Land stood in front of his army.
+
+“Everyone, we're going home!”
+
+The stuffed animal army marched all the way back to Stuffy Land.
+
+For the first time in months, Action City was peaceful.
+
+But there was one problem.
+
+Everyone seemed to forget about Superman.
+
+Everyone except Tim.
+
+While everyone else was celebrating, Tim stood quietly at the edge of the city.
+
+He looked up at the sky.
+
+“Where did Superman go?”
+
+Paxman walked over.
+
+“Tim, come on! The party's starting!”
+
+Tim didn't move.
+
+“I don't think this is over.”
+
+Sam joined them.
+
+“What do you mean?”
+
+Tim pointed toward the sky.
+
+“The remote is broken... but Superman is still out there.”
+
+Paxman and Sam looked at each other.
+
+The celebration continued behind them.
+
+But high above the city, a tiny figure disappeared into the clouds.
+
+Superman was still on the loose.
+
+And Tim knew it.
+
+
+Chapter Seven: Superman Plans
+
+Superman knew exactly where to go.
+
+Far away from Action City was a forgotten city called Zytoz. Hundreds of years ago, alien toys had roamed the city. Now it was abandoned and almost completely forgotten.
+
+Deep inside Zytoz, Superman had built a secret bunker.
+
+He flew into the bunker and shut the giant metal door behind him.
+
+“This is the perfect place,” Superman said.
+
+Inside the bunker were computers, tools, wires, and strange machines. Superman walked over to a large table and placed the broken blue remote on it.
+
+“The remote may be broken,” he said. “But I can build a new one.”
+
+Superman began making plans for a new remote. He drew designs on a computer and gathered everything he needed.
+
+But before he could put his plan into action, Superman realized something.
+
+“I need followers,” he said.
+
+He couldn't take over Action City by himself.
+
+Superman opened a secret map of the toy world. He began looking for figures who might join him.
+
+“I need an army,” Superman said. “An army that will follow my orders.”
+
+He searched through old records from Zytoz and discovered that there were still groups of toys living in forgotten places.
+
+Superman began writing down their locations.
+
+Then he came up with another part of his plan.
+
+He would disguise himself as a normal action figure wearing a detective's coat. He could travel around Action City and other toy cities without anyone realizing who he really was.
+
+“If anyone asks who I am,” Superman said, putting on the detective's coat, “I'll tell them I'm a detective investigating the broken remote.”
+
+Superman looked at himself in a mirror.
+
+Nobody would recognize him.
+
+But first, he needed followers.
+
+And Superman already knew where to start looking.
+
+
+Chapter Eight: The Followers
+
+Superman put on his detective coat and left his bunker.
+
+He traveled to Action City, making sure nobody recognized him. He eventually arrived at a coffee shop where he was supposed to meet some people he knew.
+
+They were people who wanted power.
+
+Superman sat down with them at a table in the back of the coffee shop.
+
+“I have a plan,” Superman said.
+
+The others listened carefully.
+
+“We all want the same thing,” one of them said. “Power.”
+
+Superman nodded.
+
+“But we can't do it alone,” another follower said.
+
+“That’s why I called you here,” Superman replied. “We need to work together.”
+
+They talked for a long time about their plans. Eventually, they decided that Superman's secret bunker in Zytoz would become their headquarters.
+
+“Then that's where we'll meet,” Superman said.
+
+They agreed that their next attack would happen on October 3.
+
+After they finished talking, they quietly left the coffee shop.
+
+One by one, they traveled to Superman's bunker in Zytoz.
+
+When everyone arrived, they gathered around a large table inside the bunker.
+
+Superman placed the broken blue remote on the table.
+
+“This is where we plan our next move,” he said.
+
+Everyone gathered around the table.
+
+The plan was about to begin.
+
+
+Chapter Nine: The Good Guys Plan
+
+Tim, Paxman, and Sam met up at Phil's Subs.
+
+They got in line and looked at the menu while they waited.
+
+When they reached the counter, Sam went first.
+
+“I’ll have 4 quarts turkey bacon avocado, salt, pepper, mayonnaise, mustard, and shredded lettuce,” Sam said.
+
+Paxman looked at the menu.
+
+“I’ll have a BLT,” he said.
+
+Then Tim said, “I’ll have a turkey sandwich.”
+
+“That’ll be $14.99,” said the waiter.
+
+“I’ll pay,” Paxman said.
+
+They paid for their food, got their sandwiches, and found a table.
+
+Once they sat down, they started planning.
+
+“Superman’s plan will probably be tricky to understand,” Sam said. “So we need a plan that’s tricky for him to understand.”
+
+Paxman thought for a moment.
+
+“How about we drop a piece of paper on the ground that has a fake plan?” Paxman said. “Superman will try to stop that from happening while we look for his secret plans. Then we can destroy them while Superman is trying to stop something that isn't happening.”
+
+Sam nodded.
+
+“That could work,” he said. “Let’s have the fake plans somewhere Superman will find it easily.”
+
+Tim smiled.
+
+“Then he'll be too busy stopping the fake plan to notice what we're really doing.”
+
+The three friends looked at each other.
+
+They finally had a plan.
+
+
+Chapter Ten: The Last Battle
+
+The good guys' plan worked.
+
+Superman saw the piece of paper on the ground and got distracted. While he was looking at the fake plans, Tim, Paxman, and Sam made it to Superman's bunker.
+
+They started looking through his plans.
+
+Then Sam found a strange machine.
+
+“Hey guys, look! It's probably what Superman has been using to make the remote!”
+
+“Come on,” Sam said. “Let's all punch it at the same time. It will probably break it!”
+
+They all punched the machine at the same time.
+
+Suddenly, they got trapped.
+
+“What's happening?” Tim said.
+
+Right then, Superman walked through the door.
+
+“I knew something was fishy when I went to the coffee shop and saw a piece of paper on the ground with secret plans. So I decided to make fake plans of my own, and now I have you trapped in a liquid that will disintegrate your bodies!”
+
+“Well, gotta take over the world,” Superman said.
+
+Superman left the room.
+
+“Wait!” Tim said. “I can teleport out of here! Then I can teleport you guys out too!”
+
+Tim teleported out and then teleported Paxman and Sam out.
+
+“I think I know where he hid the remote,” Tim said. “He probably hid it in a drawer under his desk!”
+
+They found the drawer and discovered the glowing blue remote.
+
+Tim destroyed the remote and then destroyed Superman's real plans.
+
+Suddenly, Superman walked back into the room.
+
+“Forgot my remote,” Superman said.
+
+Tim looked at him.
+
+“We escaped, and you're going to jail.”
+
+Tim grabbed a gun from his pocket.
+
+Superman suddenly ran toward Tim.
+
+“Okay! Okay! I will do it!” Superman said.
+
+Superman stopped and followed Tim toward the jail.
+
+Soon, everything was back to normal.
+
+Paxman smiled.
+
+“Finally, Superman is gone.”
+
+Tim, Paxman, and Sam looked at each other.
+
+They had saved Action City.
+
+The End`
+
 },
+
+
+dusk:{
+
+title:"The Dusk Buster Adventures",
+
+author:"By Sam Milne",
+
+story:`Sam set out on his faithful ship, the Dusk Buster towards what he thought to be the tomb of Attila the Hun. Until this time, no one had been this close to finding the secret, triple coffin, burial place of the ancient Mongolian’s tomb.
+
+And after some years he saw ahead through the fog an island with a cave.
+
+He looked anxiously at the tattered map he had been led by for years, could this be it?
+
+After what seemed like an eternity He brought his long boat ashore.
+
+He wrapped an oil soaked cloth around the end of a wooden club and lit it at the mouth of the cave.
+
+He sees foot prints leading in after brushing off some cobwebs he went in too.
+
+And he saw carvings of war tribes fighting with cities and walked in a little more.
+
+Into the cave and saw more carvings but instead of seeing more fighting he saw burial drawings.
+
+After entering a corridor he saw oil lamps lit as if someone was expecting him.
+
+He put down his torch, then turned to find the most confusing thing.
+
+He saw foot prints leading straight into a wall.
+
+It seemed as if the fog had cleared because the cave seemed a little brighter than before.
+
+And he noticed a little pond and in it was a coffin that seemed to be made of...gold?
+
+He became very excited and ran to get a rope.
+
+After a lot of doing, with the help of his crew, it was out.
+
+When it was open he found yet another coffin and he knew that this was the tomb of Attila the Hun.
+
+And when he’d opened the third coffin he saw Attila the Hun.
+
+After another lot of doing, they got the coffin out of the cave.
+
+When they got home, Sam was still wondering why the outside coffin was made of gold.
+
+He thought that the outer coffin was made of iron, then silver, then gold.
+
+So, in two weeks he once again set out on his trusty long boat, the Dusk Buster.
+
+And when he got to the cave and stuck a few items in they turned to gold too.
+
+No one can know about this, said Sam.
+
+I swear all of you to secrecy. No one, not even the king, can know about this.
+
+And so they sailed home.
+
+When Sam got home he had a hot bath and went straight to bed.
+
+When he got up in the morning he was thinking about the foot prints and why they led to a wall.`
+
+},
+
+
 blackwood:{
+
 title:"The Mystery of Blackwood Island",
-author:"BookNest",
-story:`The Mystery of Blackwood Island
 
-A mysterious island. A strange discovery. An adventure waiting to happen.
+author:"By ChatGPT",
 
-The full story will appear here when it is added to BookNest.`
+story:`Chapter One: The Island
+
+The boat disappeared into the fog just as the lighthouse bell rang.
+
+Alex stared at the island ahead.
+
+Blackwood Island was supposed to be empty.
+
+At least, that was what the map said.
+
+He stepped onto the wooden dock and heard something move inside the forest.
+
+Crack.
+
+A branch snapped.
+
+Alex froze.
+
+Then he noticed something strange carved into the dock.
+
+Three circles.
+
+One small.
+
+One medium.
+
+One large.
+
+Underneath them were four words:
+
+DO NOT OPEN THE DOOR.
+
+Alex looked toward the lighthouse.
+
+The door at the bottom was wide open.
+
+Chapter Two: The Lighthouse
+
+Alex climbed the lighthouse stairs.
+
+At the top, he found an old room covered in dusty maps.
+
+Every map showed the same island.
+
+But there was one difference.
+
+On every map, a red X marked a different location.
+
+Alex picked up the newest map.
+
+The red X was directly underneath the lighthouse.
+
+Suddenly, the floor shook.
+
+A hidden staircase opened beneath his feet.
+
+Alex looked down.
+
+A warm golden light came from below.
+
+He took a deep breath.
+
+Then he started walking down.`
+
 },
+
+
 lighthouse:{
+
 title:"The Clockwork Lighthouse",
-author:"BookNest",
-story:`The Clockwork Lighthouse
 
-At the edge of the sea stands an unusual lighthouse. Its gears turn, its lights shine, and its secrets are waiting to be discovered.
+author:"By ChatGPT",
 
-The full story will appear here when it is added to BookNest.`
+story:`Chapter One: The Strange Light
+
+Every night at exactly midnight, the lighthouse on Storm Bay flashed three times.
+
+Nobody knew why.
+
+The lighthouse had been abandoned for twenty years.
+
+One evening, a kid named Max decided to investigate.
+
+He walked up the rocky path carrying a flashlight.
+
+The lighthouse door was locked.
+
+Then the light flashed.
+
+Once.
+
+Twice.
+
+Three times.
+
+The door suddenly clicked open.
+
+Max pushed it.
+
+Inside, he heard something ticking.
+
+Tick.
+
+Tick.
+
+Tick.
+
+He followed the sound upstairs.
+
+At the top was an enormous machine made of brass gears.
+
+In the middle of it was a glowing blue crystal.
+
+Max stepped closer.
+
+The machine stopped ticking.
+
+A small metal screen turned on.
+
+WELCOME, MAX.
+
+Max jumped backward.
+
+"How does it know my name?"
+
+The machine began ticking again.
+
+Then a hidden message appeared.
+
+THE LIGHTHOUSE IS COUNTING DOWN.
+
+Max looked at the clock.
+
+It said:
+
+00:59:59.
+
+He realized he had exactly one hour to discover what the lighthouse was counting down to.`
+
 }
+
 };
 
-/* PAGE NAVIGATION */
+
+
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
 function hideAll(){
-  ["library","reader","submitSection","accountSection","accessGate","requests","adminInbox","communityPdfReader"].forEach(id=>{
+
+document.getElementById("library").style.display="none";
+
+document.getElementById("reader").style.display="none";
+
+document.getElementById("submit").style.display="none";
+
+document.getElementById("account").style.display="none";
+
+}
+
+
+function showLibrary(){
+
+hideAll();
+
+document.getElementById("library").style.display="block";
+
+window.scrollTo(0,0);
+
+}
+
+
+function showSubmit(){
+
+hideAll();
+
+document.getElementById("submit").style.display="block";
+
+window.scrollTo(0,0);
+
+}
+
+
+function openBook(id){
+
+const book=books[id];
+
+document.getElementById("readerTitle").textContent=book.title;
+
+document.getElementById("readerAuthor").textContent=book.author;
+
+document.getElementById("story").textContent=book.story;
+
+hideAll();
+
+document.getElementById("reader").style.display="block";
+
+window.scrollTo(0,0);
+
+}
+
+
+/* SUBMIT YOUR BOOK FILE VALIDATION */
+const submitBookForm = document.getElementById("submitBookForm");
+if (submitBookForm) {
+  submitBookForm.addEventListener("submit", function(event) {
+    const fileInput = document.getElementById("submitBookFile");
+    const storyField = submitBookForm.querySelector('[name="story"]');
+    const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+    const story = storyField ? storyField.value.trim() : "";
+    if (!file && !story) {
+      event.preventDefault();
+      alert("Please either upload your book as a PDF or paste your story in the box.");
+      return;
+    }
+    if (file && (!file.name.toLowerCase().endsWith(".pdf") || (file.type && file.type !== "application/pdf"))) {
+      event.preventDefault();
+      alert("Please choose a PDF file.");
+      return;
+    }
+    if (file && file.size > 20 * 1024 * 1024) {
+      event.preventDefault();
+      alert("Your PDF is too large. The maximum file size is 20 MB.");
+    }
+  });
+}
+
+/* =========================
+   SUPABASE CONNECTION
+========================= */
+const SUPABASE_URL = "https://coadhxvsrnrubdhvsumd.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_HZmool6OuhDyA2-ArzNjvw_uPbfnUDP";
+const ADMIN_EMAIL = "Paxisinsane@gmail.com".toLowerCase();
+const REQUEST_BUCKET = "book-request-files";
+const LIBRARY_BUCKET = "book-library";
+const MAX_PDF_SIZE = 20 * 1024 * 1024;
+
+const sb = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+let currentUser = null;
+
+function hideAll(){
+  ["library","reader","submit","account","requests","adminInbox","accessGate"].forEach(id=>{
     const el=document.getElementById(id);
     if(el) el.style.display="none";
   });
@@ -345,246 +2232,201 @@ function hideAll(){
 function showLibrary(){
   hideAll();
   document.getElementById("library").style.display="block";
-  loadApprovedBooks();
+  document.getElementById("story").style.display="block";
+  document.getElementById("bookPdfViewer").style.display="none";
   window.scrollTo(0,0);
+  loadApprovedBooks();
 }
 function showSubmit(){
   hideAll();
-  document.getElementById("submitSection").style.display="block";
-  document.getElementById("submitError").style.display="none";
-  document.getElementById("submitSuccess").style.display="none";
+  document.getElementById("submit").style.display="block";
   window.scrollTo(0,0);
 }
 function openBook(id){
   const book=books[id];
-  if(!book) return;
+  document.getElementById("readerTitle").textContent=book.title;
+  document.getElementById("readerAuthor").textContent=book.author;
+  document.getElementById("story").textContent=book.story;
+  document.getElementById("story").style.display="block";
+  document.getElementById("bookPdfViewer").style.display="none";
+  document.getElementById("bookPdfViewer").src="about:blank";
   hideAll();
-  document.getElementById("bookTitle").textContent=book.title;
-  document.getElementById("bookAuthor").textContent="By "+book.author;
-  document.getElementById("bookStory").textContent=book.story;
   document.getElementById("reader").style.display="block";
   window.scrollTo(0,0);
 }
+function openCommunityPdf(title, author, publicPath){
+  const {data}=sb.storage.from(LIBRARY_BUCKET).getPublicUrl(publicPath);
+  document.getElementById("readerTitle").textContent=title;
+  document.getElementById("readerAuthor").textContent="By "+(author || "Community author");
+  document.getElementById("story").textContent="";
+  document.getElementById("story").style.display="none";
+  const viewer=document.getElementById("bookPdfViewer");
+  viewer.src=data.publicUrl;
+  viewer.style.display="block";
+  hideAll();
+  document.getElementById("reader").style.display="block";
+  window.scrollTo(0,0);
+}
+
+/* ACCOUNT NAVIGATION */
 function showAccount(){
   hideAll();
-  document.getElementById("accountSection").style.display="block";
+  document.getElementById("account").style.display="block";
   updateAccountScreen();
   window.scrollTo(0,0);
 }
-function showSignup(){
-  document.getElementById("signupBox").style.display="block";
-  document.getElementById("loginBox").style.display="none";
-  document.getElementById("loggedInBox").style.display="none";
-}
 function showLogin(){
-  document.getElementById("signupBox").style.display="none";
+  document.getElementById("createBox").style.display="none";
   document.getElementById("loginBox").style.display="block";
   document.getElementById("loggedInBox").style.display="none";
 }
-function updateAccountScreen(){
-  if(currentUser){
-    document.getElementById("signupBox").style.display="none";
+function showCreate(){
+  document.getElementById("createBox").style.display="block";
+  document.getElementById("loginBox").style.display="none";
+  document.getElementById("loggedInBox").style.display="none";
+}
+async function updateAccountScreen(){
+  if(!sb){
+    currentUser=null;
+    showCreate();
+    const error=document.getElementById("signupError");
+    error.textContent="BookNest could not load its Supabase connection. Check your internet connection, then refresh the page.";
+    error.style.display="block";
+    updateHeader();
+    return;
+  }
+  const {data:{user}}=await sb.auth.getUser();
+  currentUser=user;
+  if(user){
+    document.getElementById("createBox").style.display="none";
     document.getElementById("loginBox").style.display="none";
     document.getElementById("loggedInBox").style.display="block";
-    document.getElementById("accountEmail").textContent=currentUser.email || "";
+    const name=user.user_metadata?.full_name || user.email || "BookNest reader";
+    document.getElementById("welcomeMessage").textContent=
+      "Welcome, "+name+"! You are logged in with "+user.email+".";
   }else{
-    showSignup();
+    showCreate();
   }
-}
-function updateHeader(){
-  document.getElementById("accountButton").style.display=currentUser?"none":"inline-block";
-  document.getElementById("logoutButton").style.display=currentUser?"inline-block":"none";
-}
-function showAccountMessage(type,message){
-  const error=document.getElementById("accountError");
-  const success=document.getElementById("accountSuccess");
-  error.style.display="none";
-  success.style.display="none";
-  if(type==="error"){
-    error.textContent=message;
-    error.style.display="block";
-  }else{
-    success.textContent=message;
-    success.style.display="block";
-  }
+  updateHeader();
 }
 
-/* ACCOUNT SIGNUP AND LOGIN */
+/* CREATE ACCOUNT */
 document.getElementById("signupForm").addEventListener("submit",async function(event){
   event.preventDefault();
-  if(!sb){
-    showAccountMessage("error","BookNest could not connect to Supabase. Refresh the page and try again.");
-    return;
-  }
+  const form=event.currentTarget;
+  const submitButton=form.querySelector('button[type="submit"]');
   const name=document.getElementById("signupName").value.trim();
-  const email=document.getElementById("signupEmail").value.trim();
+  const email=document.getElementById("signupEmail").value.trim().toLowerCase();
   const password=document.getElementById("signupPassword").value;
-  const {data,error}=await sb.auth.signUp({
-    email,password,options:{data:{full_name:name}}
-  });
-  if(error){
-    showAccountMessage("error",error.message);
-    return;
-  }
-  if(data.user && !data.session){
-    showAccountMessage("success","Your account was created! Check your email for a confirmation link, then come back and log in.");
-  }else{
-    currentUser=data.user;
-    updateHeader();
-    updateAccountScreen();
-    showAccountMessage("success","Your BookNest account is ready!");
+  const error=document.getElementById("signupError");
+
+  error.textContent="";
+  error.style.display="none";
+  submitButton.disabled=true;
+  submitButton.textContent="Creating account...";
+
+  try{
+    if(!sb){
+      throw new Error("BookNest could not load Supabase. Check your internet connection, then refresh the page.");
+    }
+
+    const {data,error:authError}=await sb.auth.signUp({
+      email,
+      password,
+      options:{data:{full_name:name || "BookNest User"}}
+    });
+
+    if(authError) throw authError;
+
+    document.getElementById("signupPassword").value="";
+    if(data.session){
+      currentUser=data.user;
+      updateHeader();
+      await updateAccountScreen();
+    }else{
+      error.textContent="Account created! Check your email for a confirmation link, then log in to BookNest.";
+      error.style.display="block";
+    }
+  }catch(err){
+    error.textContent=err?.message || "Something went wrong while creating your account. Please try again.";
+    error.style.display="block";
+  }finally{
+    submitButton.disabled=false;
+    submitButton.textContent="Create Account";
   }
 });
 
+/* LOGIN */
 document.getElementById("loginForm").addEventListener("submit",async function(event){
   event.preventDefault();
-  if(!sb){
-    showAccountMessage("error","BookNest could not connect to Supabase. Refresh the page and try again.");
-    return;
-  }
-  const email=document.getElementById("loginEmail").value.trim();
+  const email=document.getElementById("loginEmail").value.trim().toLowerCase();
   const password=document.getElementById("loginPassword").value;
-  const {data,error}=await sb.auth.signInWithPassword({email,password});
-  if(error){
-    showAccountMessage("error",error.message);
+  const error=document.getElementById("loginError");
+  error.style.display="none";
+  const {data,error:authError}=await sb.auth.signInWithPassword({email,password});
+  if(authError){
+    error.textContent=authError.message;
+    error.style.display="block";
     return;
   }
   currentUser=data.user;
+  document.getElementById("loginPassword").value="";
   updateHeader();
-  updateAccountScreen();
-  showAccountMessage("success","You are logged in!");
+  await updateAccountScreen();
 });
 
+/* AUTH STATE + LOG OUT */
+sb.auth.onAuthStateChange((_event,session)=>{
+  currentUser=session?.user || null;
+  updateHeader();
+});
 async function logout(){
-  if(sb) await sb.auth.signOut();
+  await sb.auth.signOut();
   currentUser=null;
   updateHeader();
   showLibrary();
 }
 
-/* SESSION UPDATES */
-if(sb){
-  sb.auth.onAuthStateChange((_event,session)=>{
-    currentUser=session?.user || null;
-    updateHeader();
-  });
+/* HEADER */
+function updateHeader(){
+  const accountButton=document.getElementById("accountButton");
+  const logoutButton=document.getElementById("logoutButton");
+  const adminButton=document.getElementById("adminButton");
+  const loggedIn=!!currentUser;
+  accountButton.textContent=loggedIn ? "👤 My Account" : "👤 Create Account / Log In";
+  logoutButton.style.display=loggedIn ? "inline-block" : "none";
+  adminButton.style.display="inline-block";
 }
 
-/* SUBMIT A BOOK - WORD DOCUMENT UPLOAD */
-document.getElementById("submitForm").addEventListener("submit",async function(event){
-  event.preventDefault();
+/* BOOK REQUESTS */
 
-  const errorBox=document.getElementById("submitError");
-  const successBox=document.getElementById("submitSuccess");
-  const submitButton=document.getElementById("submitBookButton");
+/* SHARED ACCESS CODE FOR BOOK REQUESTS + ADMIN INBOX
+   This front-end gate is a convenience lock, not a security boundary.
+   Supabase authentication and database/storage policies must protect admin actions. */
+const BOOKNEST_ACCESS_CODE = "Paxman Joseph Gadd";
+let protectedDestination = null;
+let protectedAreasUnlocked = false;
 
-  errorBox.style.display="none";
-  successBox.style.display="none";
-
-  if(!sb){
-    errorBox.textContent="BookNest could not connect to Supabase. Refresh the page and try again.";
-    errorBox.style.display="block";
-    return;
-  }
-
-  const {data:{user},error:userError}=await sb.auth.getUser();
-
-  if(userError || !user){
-    errorBox.textContent="Please create a BookNest account or log in before submitting your book.";
-    errorBox.style.display="block";
-    return;
-  }
-
-  const title=document.getElementById("submitTitle").value.trim();
-  const author=document.getElementById("submitAuthor").value.trim();
-  const description=document.getElementById("submitDescription").value.trim();
-  const file=document.getElementById("submitBookFile").files[0];
-
-  if(!file){
-    errorBox.textContent="Please choose your Word document.";
-    errorBox.style.display="block";
-    return;
-  }
-
-  const lowerName=file.name.toLowerCase();
-  const isDoc=lowerName.endsWith(".doc");
-  const isDocx=lowerName.endsWith(".docx");
-
-  if(!isDoc && !isDocx){
-    errorBox.textContent="Please choose a Word document ending in .doc or .docx.";
-    errorBox.style.display="block";
-    return;
-  }
-
-  if(file.size>MAX_BOOK_FILE_SIZE){
-    errorBox.textContent="That document is too large. The maximum file size is 20 MB.";
-    errorBox.style.display="block";
-    return;
-  }
-
-  const contentType=isDocx
-    ?"application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-    :"application/msword";
-
-  submitButton.disabled=true;
-  submitButton.textContent="Uploading Word document...";
-
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const filePath=user.id+"/"+crypto.randomUUID()+"_"+safeName;
-
-  try{
-    const {error:uploadError}=await sb.storage.from(REQUEST_BUCKET).upload(filePath,file,{
-      contentType:contentType,
-      upsert:false
-    });
-
-    if(uploadError) throw uploadError;
-
-    const {error:insertError}=await sb.from("book_requests").insert({
-      book_title:title,
-      author_name:author,
-      requester_name:user.user_metadata?.full_name || user.email || "BookNest author",
-      request_reason:description,
-      user_id:user.id,
-      file_path:filePath,
-      file_name:file.name,
-      status:"pending"
-    });
-
-    if(insertError){
-      await sb.storage.from(REQUEST_BUCKET).remove([filePath]);
-      throw insertError;
-    }
-
-    this.reset();
-    successBox.textContent="Your Word document was uploaded successfully! Your book is now waiting in the BookNest Admin Inbox for review.";
-    successBox.style.display="block";
-
-  }catch(err){
-    errorBox.textContent="Could not submit your book: "+(err.message || "Unknown error");
-    errorBox.style.display="block";
-  }finally{
-    submitButton.disabled=false;
-    submitButton.textContent="Submit Book";
-  }
-});
-
-/* PROTECTED AREAS */
 function openProtectedArea(destination){
-  protectedDestination=destination;
+  protectedDestination = destination;
+  if(protectedAreasUnlocked){
+    continueToProtectedArea(destination);
+    return;
+  }
   hideAll();
   document.getElementById("accessGate").style.display="block";
-  document.getElementById("accessCodeError").style.display="none";
   document.getElementById("accessCodeInput").value="";
+  document.getElementById("accessCodeError").style.display="none";
   window.scrollTo(0,0);
+  document.getElementById("accessCodeInput").focus();
 }
 
 document.getElementById("accessCodeForm").addEventListener("submit",function(event){
   event.preventDefault();
   const entered=document.getElementById("accessCodeInput").value;
   const error=document.getElementById("accessCodeError");
-  if(entered!==BOOKNEST_ACCESS_CODE){
-    error.textContent="The access code is not correct. Please try again.";
+  if(entered !== BOOKNEST_ACCESS_CODE){
+    error.textContent="That access code is not correct. Please try again.";
     error.style.display="block";
     return;
   }
@@ -599,12 +2441,8 @@ function continueToProtectedArea(destination){
   else if(destination==="admin") showAdminInbox();
 }
 
-/* BOOK REQUESTS - PDF */
 async function showRequests(){
-  if(!sb){
-    alert("BookNest could not connect to Supabase. Check your internet connection and refresh the page.");
-    return;
-  }
+  if(!sb){alert("BookNest could not connect to Supabase. Check your internet connection and refresh the page.");return;}
   hideAll();
   document.getElementById("requests").style.display="block";
   const notice=document.getElementById("requestLoginNotice");
@@ -632,81 +2470,98 @@ document.getElementById("requestForm").addEventListener("submit",async function(
   const submitButton=document.getElementById("requestSubmitButton");
   errorBox.style.display="none";
   successBox.style.display="none";
+
   const {data:{user},error:userError}=await sb.auth.getUser();
   if(userError || !user){
-    errorBox.textContent="Please log in before sending a book request.";
+    errorBox.textContent="Please log in before submitting a book.";
     errorBox.style.display="block";
     return;
   }
+
   const title=document.getElementById("requestTitle").value.trim();
   const author=document.getElementById("requestAuthor").value.trim();
   const reason=document.getElementById("requestReason").value.trim();
+  const bookText=document.getElementById("requestBookText").value.trim();
   const file=document.getElementById("requestFile").files[0];
-  if(!file){
-    errorBox.textContent="Choose a PDF file to upload.";
+
+  if(!bookText && !file){
+    errorBox.textContent="Please type your book or upload a Word document.";
     errorBox.style.display="block";
     return;
   }
-  if(file.size>MAX_PDF_SIZE){
-    errorBox.textContent="That PDF is too large. The maximum file size is 20 MB.";
+  if(bookText && file){
+    errorBox.textContent="Please choose only one option: typing or uploading a Word document.";
     errorBox.style.display="block";
     return;
   }
-  if(file.type!=="application/pdf" && !file.name.toLowerCase().endsWith(".pdf")){
-    errorBox.textContent="Please upload a PDF file.";
+  if(file && !/\.(doc|docx)$/i.test(file.name)){
+    errorBox.textContent="Please upload a Word document (.doc or .docx).";
     errorBox.style.display="block";
     return;
   }
+  if(file && file.size>20*1024*1024){
+    errorBox.textContent="Your Word document is too large. The maximum file size is 20 MB.";
+    errorBox.style.display="block";
+    return;
+  }
+
   submitButton.disabled=true;
-  submitButton.textContent="Uploading...";
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const filePath=user.id+"/"+crypto.randomUUID()+"_"+safeName;
+  submitButton.textContent="Submitting...";
+  let filePath=null;
   try{
-    const {error:uploadError}=await sb.storage.from(REQUEST_BUCKET).upload(filePath,file,{
-      contentType:"application/pdf",upsert:false
-    });
-    if(uploadError) throw uploadError;
+    if(file){
+      const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+      filePath=user.id+"/"+crypto.randomUUID()+"_"+safeName;
+      const {error:uploadError}=await sb.storage.from(REQUEST_BUCKET).upload(filePath,file,{
+        contentType:file.type || "application/octet-stream",upsert:false
+      });
+      if(uploadError) throw uploadError;
+    }
+
+    const savedReason=bookText
+      ? "--- BOOK TEXT ---\n"+bookText+(reason ? "\n\n--- DESCRIPTION ---\n"+reason : "")
+      : reason || null;
+
     const {error:insertError}=await sb.from("book_requests").insert({
       book_title:title,
       author_name:author || null,
       requester_name:user.user_metadata?.full_name || "BookNest reader",
-      request_reason:reason || null,
+      request_reason:savedReason,
       user_id:user.id,
       file_path:filePath,
-      file_name:file.name,
+      file_name:file ? file.name : null,
       status:"pending"
     });
     if(insertError){
-      await sb.storage.from(REQUEST_BUCKET).remove([filePath]);
+      if(filePath) await sb.storage.from(REQUEST_BUCKET).remove([filePath]);
       throw insertError;
     }
+
     this.reset();
-    successBox.textContent="Your book request was uploaded successfully! It is now waiting for the BookNest admin to review it.";
+    successBox.textContent="Your book was submitted successfully! It is now waiting in the BookNest Admin Inbox.";
     successBox.style.display="block";
   }catch(err){
-    errorBox.textContent="Could not send the request: "+(err.message || "Unknown error");
+    errorBox.textContent="Could not submit your book: "+(err.message || "Unknown error");
     errorBox.style.display="block";
   }finally{
     submitButton.disabled=false;
-    submitButton.textContent="Upload Book & Send Request";
+    submitButton.textContent="Submit Book";
   }
 });
 
 /* COMMUNITY BOOKS */
 async function loadApprovedBooks(){
-  if(!sb) return;
   const group=document.getElementById("approvedBooksGroup");
   const list=document.getElementById("approvedBooksList");
-  const empty=document.getElementById("noCommunityBooks");
   const {data,error}=await sb.from("book_requests")
     .select("id,book_title,author_name,public_file_path")
     .eq("status","approved").order("created_at",{ascending:false});
   if(error || !data || data.length===0){
     group.style.display="none";
-    empty.style.display="block";
     return;
   }
   list.replaceChildren();
+  group.style.display="block";
   data.forEach(book=>{
     if(!book.public_file_path) return;
     const card=document.createElement("div");
@@ -722,42 +2577,20 @@ async function loadApprovedBooks(){
     card.append(heading,author,button);
     list.appendChild(card);
   });
-  group.style.display=list.children.length?"block":"none";
-  empty.style.display=list.children.length?"none":"block";
-}
-
-async function openCommunityPdf(title,author,path){
-  if(!sb) return;
-  const {data,error}=await sb.storage.from(LIBRARY_BUCKET).createSignedUrl(path,3600);
-  if(error){
-    alert("Could not open this book: "+error.message);
-    return;
-  }
-  hideAll();
-  document.getElementById("communityPdfTitle").textContent=title;
-  document.getElementById("communityPdfAuthor").textContent="By "+(author || "Community author");
-  const viewer=document.getElementById("bookPdfViewer");
-  viewer.src=data.signedUrl;
-  viewer.style.display="block";
-  document.getElementById("communityPdfReader").style.display="block";
-  window.scrollTo(0,0);
+  if(!list.children.length) group.style.display="none";
 }
 
 /* ADMIN INBOX */
 function isAdmin(){
   return !!currentUser && (currentUser.email || "").toLowerCase()===ADMIN_EMAIL;
 }
-
 async function showAdminInbox(){
-  if(!sb){
-    alert("BookNest could not connect to Supabase. Check your internet connection and refresh the page.");
-    return;
-  }
+  if(!sb){alert("BookNest could not connect to Supabase. Check your internet connection and refresh the page.");return;}
   const {data:{user}}=await sb.auth.getUser();
   currentUser=user;
   updateHeader();
   if(!isAdmin()){
-    alert("Only the BookNest admin can open this page. Log in using the admin email first.");
+    alert("Only the BookNest admin can open this page.");
     return;
   }
   hideAll();
@@ -765,7 +2598,6 @@ async function showAdminInbox(){
   window.scrollTo(0,0);
   loadAdminRequests();
 }
-
 function addText(parent,tag,text,className){
   const el=document.createElement(tag);
   el.textContent=text || "";
@@ -773,12 +2605,6 @@ function addText(parent,tag,text,className){
   parent.appendChild(el);
   return el;
 }
-
-function isWordDocument(request){
-  const name=(request.file_name || "").toLowerCase();
-  return name.endsWith(".doc") || name.endsWith(".docx");
-}
-
 async function loadAdminRequests(){
   const list=document.getElementById("adminRequestList");
   list.textContent="Loading requests...";
@@ -797,34 +2623,40 @@ async function loadAdminRequests(){
     return;
   }
   data.forEach(request=>{
-    const wordFile=isWordDocument(request);
     const card=document.createElement("div");
     card.className="request-card";
     addText(card,"h3",request.book_title);
     addText(card,"p","Author: "+(request.author_name || "Not provided"));
     addText(card,"p","Requested by: "+(request.requester_name || "BookNest user"));
-    addText(card,"p","Description / reason: "+(request.request_reason || "No description provided"));
-    addText(card,"p","File: "+(request.file_name || "Uploaded book"));
-    addText(card,"span","Status: "+(request.status || "pending"),"status-pill");
-
-    if(wordFile){
-      addText(card,"p","Word document submission. Download it to review the book.");
+    const rawReason=request.request_reason || "";
+    const typedMarker="--- BOOK TEXT ---\n";
+    if(rawReason.includes(typedMarker)){
+      const parts=rawReason.split("--- DESCRIPTION ---");
+      const manuscript=parts[0].slice(typedMarker.length).trim();
+      addText(card,"p","Submitted as: Typed manuscript");
+      const manuscriptBox=document.createElement("div");
+      manuscriptBox.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;background:#f4f6f9;color:#172033;padding:14px;border-radius:8px;margin:10px 0;";
+      manuscriptBox.textContent=manuscript;
+      card.appendChild(manuscriptBox);
+      if(parts[1]) addText(card,"p","Description: "+parts[1].trim());
+    }else{
+      addText(card,"p","Reason: "+(rawReason || "No reason provided"));
     }
-
+    addText(card,"p","File: "+(request.file_name || (request.file_path ? "Uploaded document" : "Typed book")));
+    addText(card,"span","Status: "+(request.status || "pending"),"status-pill");
     const actions=document.createElement("div");
     actions.className="request-actions";
-
-    const download=document.createElement("button");
-    download.textContent=wordFile?"Download Word Document":"Download / Review PDF";
-    download.addEventListener("click",()=>downloadRequestFile(request));
-    actions.appendChild(download);
-
+    if(request.file_path){
+      const download=document.createElement("button");
+      download.textContent="Download / Review Document";
+      download.addEventListener("click",()=>downloadRequestFile(request));
+      actions.appendChild(download);
+    }
     if(request.status!=="approved" && request.status!=="rejected"){
       const approve=document.createElement("button");
-      approve.textContent=wordFile?"Approve Submission":"Approve & Publish";
+      approve.textContent=request.file_path && /\.pdf$/i.test(request.file_name || "") ? "Approve & Publish PDF" : "Approve Submission";
       approve.addEventListener("click",()=>approveRequest(request));
       actions.appendChild(approve);
-
       const reject=document.createElement("button");
       reject.textContent="Reject";
       reject.style.background="#8b2635";
@@ -835,63 +2667,54 @@ async function loadAdminRequests(){
     list.appendChild(card);
   });
 }
-
 async function downloadRequestFile(request){
+  if(!request.file_path) return;
   const tab=window.open("about:blank","_blank");
   const {data,error}=await sb.storage.from(REQUEST_BUCKET).createSignedUrl(request.file_path,300);
   if(error){
     if(tab) tab.close();
-    alert("Could not open the uploaded file: "+error.message);
+    alert("Could not open the uploaded document: "+error.message);
     return;
   }
   if(tab) tab.location=data.signedUrl;
   else alert("Your browser blocked the new tab. Allow pop-ups for BookNest and try again.");
 }
-
 async function approveRequest(request){
   if(!isAdmin()) return;
-
-  if(isWordDocument(request)){
-    if(!confirm("Approve the Word document submission '"+request.book_title+"'? It will be marked approved in the Admin Inbox.")) return;
-
-    const {error}=await sb.from("book_requests")
-      .update({status:"approved"}).eq("id",request.id);
-
-    if(error){
-      alert("Could not approve this submission: "+error.message);
+  const isPdf=!!request.file_path && /\.pdf$/i.test(request.file_name || "");
+  if(isPdf){
+    if(!confirm("Approve and publish '"+request.book_title+"' so BookNest visitors can read its PDF?")) return;
+    const {data:downloadData,error:downloadError}=await sb.storage.from(REQUEST_BUCKET).download(request.file_path);
+    if(downloadError){
+      alert("Could not retrieve the uploaded PDF: "+downloadError.message);
       return;
     }
-
-    alert("Word document submission approved!");
-    loadAdminRequests();
-    return;
+    const publishedPath="approved/"+request.id+"_"+(request.file_name || "book.pdf").replace(/[^a-zA-Z0-9._-]/g,"_");
+    const {error:uploadError}=await sb.storage.from(LIBRARY_BUCKET).upload(publishedPath,downloadData,{
+      contentType:"application/pdf",upsert:true
+    });
+    if(uploadError){
+      alert("Could not publish the PDF: "+uploadError.message);
+      return;
+    }
+    const {error:updateError}=await sb.from("book_requests")
+      .update({status:"approved",public_file_path:publishedPath}).eq("id",request.id);
+    if(updateError){
+      alert("The PDF was copied, but the request status could not be updated: "+updateError.message);
+      return;
+    }
+    alert("PDF approved and published in Community Books!");
+  }else{
+    if(!confirm("Approve '"+request.book_title+"'? This marks the typed book or Word document as approved in the Admin Inbox; it does not publish it in Community Books.")) return;
+    const {error}=await sb.from("book_requests").update({status:"approved"}).eq("id",request.id);
+    if(error){
+      alert("Could not approve the submission: "+error.message);
+      return;
+    }
+    alert("Submission approved in the Admin Inbox!");
   }
-
-  if(!confirm("Approve and publish '"+request.book_title+"' so BookNest visitors can read it?")) return;
-
-  const {data:downloadData,error:downloadError}=await sb.storage.from(REQUEST_BUCKET).download(request.file_path);
-  if(downloadError){
-    alert("Could not retrieve the uploaded PDF: "+downloadError.message);
-    return;
-  }
-  const publishedPath="approved/"+request.id+"_"+(request.file_name || "book.pdf").replace(/[^a-zA-Z0-9._-]/g,"_");
-  const {error:uploadError}=await sb.storage.from(LIBRARY_BUCKET).upload(publishedPath,downloadData,{
-    contentType:"application/pdf",upsert:true
-  });
-  if(uploadError){
-    alert("Could not publish the PDF: "+uploadError.message);
-    return;
-  }
-  const {error:updateError}=await sb.from("book_requests")
-    .update({status:"approved",public_file_path:publishedPath}).eq("id",request.id);
-  if(updateError){
-    alert("The file was copied, but the request status could not be updated: "+updateError.message);
-    return;
-  }
-  alert("Book approved and published in Community Books!");
   loadAdminRequests();
 }
-
 async function rejectRequest(id){
   if(!isAdmin() || !confirm("Reject this book request?")) return;
   const {error}=await sb.from("book_requests").update({status:"rejected"}).eq("id",id);
@@ -902,7 +2725,7 @@ async function rejectRequest(id){
   loadAdminRequests();
 }
 
-/* START BOOKNEST */
+/* START */
 (async function startBookNest(){
   if(!sb){
     currentUser=null;
